@@ -81,6 +81,15 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#25263a;color:white;padding:12px 18px;border-radius:10px;z-index:2000;box-shadow:var(--shadow);font-size:13px;max-width:90%;text-align:center}
 .marquee{position:absolute;z-index:900;border:1px solid #635bff;background:rgba(99,91,255,.16);pointer-events:none;border-radius:3px}
 .mem-chip{align-self:center;font-size:12px;padding:6px 10px;border-radius:20px;background:#eef0f7;color:var(--muted);font-weight:600;white-space:nowrap}.mem-chip.warn{background:#fff3d6;color:#8a5a00}.mem-chip.danger{background:#ffe1e2;color:var(--danger)}.mem-save{display:inline-flex;align-items:center;gap:6px;font-size:13px}.mem-save input{margin:0}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:34vh;min-height:120px;overflow:auto;padding:8px;background:#eceef4;border-radius:10px}
+.sp-card{position:relative;background:#fff;border:2px solid transparent;border-radius:8px;padding:4px;cursor:pointer;user-select:none;text-align:center;font-size:11px;content-visibility:auto;contain-intrinsic-size:auto 130px}
+.sp-card.sel{border-color:var(--primary);background:#efedff}
+.sp-card .tw{height:96px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f0f1f5;border-radius:4px}
+.sp-card canvas{max-width:100%;max-height:100%}
+.sp-card .bd{position:absolute;right:3px;top:3px;padding:1px 6px;border-radius:10px;font-weight:700;font-size:10px;color:#222;box-shadow:0 1px 3px #0003}
+.wv-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff}
+.wv-row.on{border-color:var(--primary);background:#f6f5ff}
+.wv-row .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
 .footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
 @media(max-width:600px){.app{padding:13px}.panel{padding:14px}.page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb-wrap{height:165px}.header{align-items:flex-start}}
 
@@ -298,9 +307,9 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" multiple="" hidden=""></section>
 
 <section class="panel"><div class="section-title"><h2>Danh sách trang</h2><span class="muted" id="pageCount">0 trang</span></div>
-<div class="toolbar"><button class="btn" id="undoButton" title="Hoàn tác (Ctrl+Z)" disabled="">↶ Hoàn tác</button><button class="btn" id="redoButton" title="Làm lại (Ctrl+Y)" disabled="">↷ Làm lại</button><button class="btn" id="selectAllButton">Chọn tất cả</button><button class="btn primary" id="saveSelectedButton" title="Lưu riêng các trang đang chọn thành 1 file PDF (giữ nguyên thứ tự hiển thị)">💾 Lưu trang đã chọn</button><button class="btn primary" id="printSelectedButton" title="In trực tiếp các trang đang chọn (giữ nguyên xoay, cắt, chỉnh sửa)">🖨 In trang đã chọn</button>
+<div class="toolbar"><button class="btn" id="undoButton" title="Hoàn tác (Ctrl+Z)" disabled="">↶ Hoàn tác</button><button class="btn" id="redoButton" title="Làm lại (Ctrl+Y)" disabled="">↷ Làm lại</button><button class="btn" id="selectAllButton">Chọn tất cả</button><button class="btn primary" id="saveSelectedButton" title="Lưu riêng các trang đang chọn thành 1 file PDF (giữ nguyên thứ tự hiển thị)">💾 Lưu trang đã chọn</button><button class="btn primary" id="splitButton" title="Tách danh sách trang thành nhiều file PDF (vd 1-3: file 1, 4-8: file 2…) rồi lưu một loạt cùng lúc">✂ Tách trang hàng loạt</button><button class="btn primary" id="printSelectedButton" title="In trực tiếp các trang đang chọn (giữ nguyên xoay, cắt, chỉnh sửa)">🖨 In trang đã chọn</button>
 <span class="sep"></span>
-<button class="btn primary" id="moveToButton" title="Chọn trang rồi chuyển sang tệp/vị trí bất kỳ (kể cả sang tệp khác)">⇄ Chuyển trang đến…</button><button class="btn" id="moveLeftButton" title="Dời các trang đã chọn lên trước 1 vị trí (ở đầu tệp thì chuyển sang cuối tệp trước)">◀ Lùi</button><button class="btn" id="moveRightButton" title="Dời các trang đã chọn ra sau 1 vị trí (ở cuối tệp thì chuyển sang đầu tệp sau)">Tiến ▶</button>
+<button class="btn primary" id="moveToButton" title="Chọn trang rồi chuyển sang tệp/vị trí bất kỳ (kể cả sang tệp khác)">⇄ Chuyển trang đến…</button><button class="btn primary" id="weaveButton" title="Xếp xen kẽ các trang đang chọn vào giữa các trang của tệp khác (vd chọn 1234, xen vào 5678 → 1 5 2 6 3 7 4 8)">🔀 Xen kẽ</button><button class="btn" id="moveLeftButton" title="Dời các trang đã chọn lên trước 1 vị trí (ở đầu tệp thì chuyển sang cuối tệp trước)">◀ Lùi</button><button class="btn" id="moveRightButton" title="Dời các trang đã chọn ra sau 1 vị trí (ở cuối tệp thì chuyển sang đầu tệp sau)">Tiến ▶</button>
 <span class="sep"></span>
 <button class="btn primary" id="autoCropButton" title="Tự tìm 4 góc tờ giấy rồi mở khung để bạn chỉnh lại">🪄 Tự nhận diện</button><button class="btn primary" id="manualCropButton" title="Kéo 4 góc độc lập, nắn thẳng thành chữ nhật khi xuất">✂ Cắt freeform</button><button class="btn primary" id="rectCropButton" title="Khung hình chữ nhật, kéo góc/cạnh để chỉnh">▭ Cắt chữ nhật</button><button class="btn" id="mergeButton" title="Chọn 2 trang/ảnh trở lên rồi ghép vào 1 trang">▦ Ghép vào 1 trang</button><button class="btn primary" id="cardButton" title="Tự nhận diện thẻ (CCCD, thẻ cư trú, bằng lái…) trên trang quét rồi ghép mặt trước ở trên, mặt sau ở dưới vào 1 trang">🪪 Ghép thẻ</button><button class="btn" id="copyCropButton" title="Sao chép vùng đã cắt vào clipboard, rồi dán (Ctrl+V) lên trang khác">📋 Sao chép vùng cắt</button><button class="btn" id="moveCropButton" title="Sau khi cắt, kéo vùng đã cắt đến vị trí khác trong trang">✥ Di chuyển vùng cắt</button><button class="btn primary" id="freeRotButton" title="Sau khi cắt, xoay ảnh theo góc bất kỳ (kéo thanh trượt hoặc nhập số độ)">🔄 Xoay tự do</button><button class="btn" id="stampButton" title="Chèn ảnh (chữ ký, con dấu...) lên trang đã chọn. Cũng có thể dán bằng Ctrl+V">🖼 Chèn ảnh</button><button class="btn" id="rotateButton">↻ Xoay</button><button class="btn" id="duplicateButton">▣ Nhân đôi</button><button class="btn danger" id="deleteButton">✕ Xóa</button><span class="spacer"></span><button class="btn" id="clearButton">Xóa tất cả</button></div>
 <div class="muted" style="margin:-4px 0 12px">💡 Chuyển trang: <b>kéo thả</b> trang (hoặc nhiều trang đã chọn) vào vị trí bất kỳ — thả lên <b>chồng giấy</b> của tệp khác để đưa vào cuối tệp đó. Hoặc chọn trang rồi bấm <b>⇄ Chuyển trang đến…</b> để chọn tệp và vị trí chính xác.</div>
@@ -409,9 +418,37 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <div class="muted" id="dupInfo"></div>
 <div class="dup-chips" id="dupChips"></div>
 <label class="opt-field" style="margin:0">Hoặc nhập số lần (×N)<input type="number" id="dupN" min="2" max="50" step="1" value="2"></label>
+<div class="opt-field" style="margin:0"><span>Vị trí đặt bản sao</span>
+<label class="ord-row" style="margin-bottom:6px"><input type="radio" name="dupPos" value="end" checked> <span class="ord-name">⤓ Xuống cuối — 1,2,3,4 → 1,2,3,4,<b>1,2,3,4</b></span></label>
+<label class="ord-row"><input type="radio" name="dupPos" value="after"> <span class="ord-name">⇥ Ngay sau bản gốc — 1,2,3,4 → 1,<b>1</b>,2,<b>2</b>,3,<b>3</b>,4,<b>4</b></span></label></div>
 <div class="mv-info" id="dupPreview"></div>
 </div>
-<div class="modal-footer"><span class="muted">Bản sao được xếp ngay sau bản gốc (1,1,2,2,3,3…)</span><span style="display:flex;gap:8px"><button class="btn" id="dupCancel" type="button">Hủy</button><button class="btn primary" id="dupGo" type="button">Nhân bản</button></span></div>
+<div class="modal-footer"><span class="muted">Chọn vị trí đặt bản sao ở trên</span><span style="display:flex;gap:8px"><button class="btn" id="dupCancel" type="button">Hủy</button><button class="btn primary" id="dupGo" type="button">Nhân bản</button></span></div>
+</div></div>
+<div class="modal hidden" id="splitModal" style="z-index:1400"><div class="modal-box" style="width:min(1000px,100%)">
+<div class="modal-header"><div class="modal-title">✂ Tách trang hàng loạt thành nhiều file</div><span style="display:flex;gap:10px;align-items:center"><span class="muted">Bấm × để đóng tạm — nội dung vẫn được giữ</span><button class="close-btn" id="spClose" type="button" title="Đóng tạm (nội dung tách vẫn còn)">×</button></span></div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:10px;overflow:auto">
+<div class="mv-row"><label class="muted" for="spSrc">Đánh số trang theo</label><select id="spSrc" style="padding:8px;border:1px solid var(--border);border-radius:8px;font:inherit;color:var(--text);background:#fff;max-width:100%"></select><b id="spStat" style="font-size:13px"></b></div>
+<div class="muted">① Bấm vào các trang bên dưới để chọn (Shift+bấm để chọn cả dải) → ② gõ tên → ③ “＋ Thêm thành 1 file”. Trang đã gán hiện nhãn màu <b>F1, F2…</b> nên bạn thấy ngay trang nào còn sót.</div>
+<div class="sp-grid" id="spGrid"></div>
+<div class="mv-row"><input type="text" id="spName" placeholder="Tên file (bỏ trống = File N)" autocomplete="off" style="flex:1;min-width:160px;padding:9px;border:1px solid var(--border);border-radius:8px;font:inherit"><button class="btn primary" id="spAddSel" type="button">＋ Thêm thành 1 file</button><button class="btn" id="spFromMain" type="button" title="Lấy các trang bạn đang chọn ở danh sách trang chính (chọn xong có thể đóng hộp này, chọn ở danh sách chính rồi mở lại)">⇩ Lấy trang đang chọn ở danh sách chính</button><button class="btn" id="spPickRest" type="button">Chọn trang chưa gán</button><button class="btn" id="spClearSel" type="button">Bỏ chọn</button></div>
+<label class="opt-field" style="margin:0">Danh sách file sẽ tách — mỗi dòng: <b>đoạn trang : tên file</b> (có thể sửa tay)
+<textarea id="spText" rows="6" spellcheck="false" placeholder="1-3: file 1&#10;4-8: file 2&#10;9-12, 15: file 3" style="padding:10px;border:1px solid var(--border);border-radius:8px;font:13px/1.5 Consolas,monospace;color:var(--text);resize:vertical"></textarea></label>
+<div class="mv-row"><span class="muted">Tự điền: mỗi file</span><input type="number" id="spEvery" min="1" max="999" value="1" style="width:70px;padding:8px;border:1px solid var(--border);border-radius:8px"><span class="muted">trang</span><button class="btn" id="spFill" type="button">Chia đều</button><button class="btn danger" id="spClearText" type="button">Xóa danh sách</button>
+<label class="opt-check" style="margin:0 0 0 auto"><input type="checkbox" id="spZip"> Gói tất cả vào 1 file .zip</label></div>
+<div class="mv-info" id="spInfo"></div>
+</div>
+<div class="modal-footer"><span class="muted" id="spHint"></span><span style="display:flex;gap:8px"><button class="btn" id="spCancel" type="button">Đóng tạm</button><button class="btn primary" id="spGo" type="button">Tách và lưu tất cả</button></span></div>
+</div></div>
+<div class="modal hidden" id="weaveModal" style="z-index:1400"><div class="modal-box" style="width:min(620px,100%)">
+<div class="modal-header"><div class="modal-title">🔀 Xếp xen kẽ tệp</div><button class="close-btn" id="wvClose" type="button">×</button></div>
+<div style="padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto">
+<div class="muted" id="wvInfo"></div>
+<div class="mv-row"><span>Mỗi lượt lấy</span><input type="number" id="wvB" min="1" max="50" value="1" style="width:64px;padding:8px;border:1px solid var(--border);border-radius:8px"><span>tệp chưa chọn, rồi</span><input type="number" id="wvA" min="1" max="50" value="1" style="width:64px;padding:8px;border:1px solid var(--border);border-radius:8px"><span>tệp đã chọn</span></div>
+<label class="opt-field" style="margin:0">Bên nào đứng trước<select id="wvFirst" style="padding:9px;border:1px solid var(--border);border-radius:8px;font:inherit;color:var(--text);background:#fff"><option value="rest">Tệp chưa chọn đứng trước (1 a 2 b 3 c 4 d)</option><option value="sel">Tệp đã chọn đứng trước (a 1 b 2 c 3 d 4)</option></select></label>
+<div class="mv-info" id="wvPrev"></div>
+</div>
+<div class="modal-footer"><span class="muted">Chỉ đổi thứ tự tệp, các trang trong mỗi tệp giữ nguyên</span><span style="display:flex;gap:8px"><button class="btn" id="wvCancel" type="button">Hủy</button><button class="btn primary" id="wvGo" type="button">Xen kẽ</button></span></div>
 </div></div>
 <div class="modal hidden" id="mergeModal"><div class="modal-box" style="width:min(900px,100%)">
 <div class="modal-header"><div class="modal-title">Ghép ảnh đã chọn vào 1 trang</div><button class="close-btn" id="closeMerge">×</button></div>
@@ -616,7 +653,7 @@ $("loginButton").onclick=login;$("passwordInput").onkeydown=e=>{if(e.key==="Ente
 function showToast(m){const el=$("toast");el.textContent=m;el.classList.remove("hidden");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.add("hidden"),3000)}
 let fxCancel=false;
 function setProgress(p,m){if(fxCancel){fxCancel=false;throw Error("Đã hủy xử lý")}$("progressArea").classList.remove("hidden");$("progressFill").style.width=p+"%";$("progressText").textContent=m;document.title=Math.round(p)+"% · "+TITLE0}
-function setBusy(v){busy=v;holdLock(v);if(!v)document.title=TITLE0;try{memTick()}catch(e){}if(v)fxCancel=false;["addFilesButton","exportButton","toneExportButton","tonePreviewButton","hlExportButton","hlPreviewButton","wmExportButton","wmPreviewButton","compressExportButton","rotateButton","duplicateButton","deleteButton","clearButton","selectAllButton","saveSelectedButton","printSelectedButton","editorButton","manualCropButton","autoCropButton","rectCropButton","mergeButton","cardButton","stampButton","moveCropButton","copyCropButton","moveCropPrev","freeRotButton","freeRotPrev","applyManualCrop","autoDetectCrop","startManualCrop","startRectCrop","moveToButton","moveLeftButton","moveRightButton"].forEach(id=>$(id).disabled=v);updateHistoryButtons()}
+function setBusy(v){busy=v;holdLock(v);if(!v)document.title=TITLE0;try{memTick()}catch(e){}if(v)fxCancel=false;["addFilesButton","exportButton","toneExportButton","tonePreviewButton","hlExportButton","hlPreviewButton","wmExportButton","wmPreviewButton","compressExportButton","rotateButton","duplicateButton","deleteButton","clearButton","selectAllButton","saveSelectedButton","printSelectedButton","editorButton","manualCropButton","autoCropButton","rectCropButton","mergeButton","cardButton","stampButton","moveCropButton","copyCropButton","moveCropPrev","freeRotButton","freeRotPrev","applyManualCrop","autoDetectCrop","startManualCrop","startRectCrop","moveToButton","moveLeftButton","moveRightButton","splitButton","weaveButton"].forEach(id=>$(id).disabled=v);updateHistoryButtons()}
 function getDoc(id){return documents.find(d=>d.id===id)}
 function sourceFor(item){const d=getDoc(item.docId);if(!d)throw Error("Không tìm thấy tài liệu nguồn");return d}
 function updateSaveButton(){updateEnhanceInfo();const b=$("saveSelectedButton"),pb=$("printSelectedButton");if(!b)return;const n=selectedPages.size;b.textContent=n?`💾 Lưu ${n} trang đã chọn`:"💾 Lưu trang đã chọn";if(pb)pb.textContent=n?`🖨 In ${n} trang đã chọn`:"🖨 In trang đã chọn"}
@@ -1118,9 +1155,35 @@ function duplicatePlan(){
   const loose=pages.filter(p=>selectedPages.has(p.id)&&!wholeKeys.has(groupKey(p)));
   return{whole,wholeKeys,loose};
 }
-function duplicateSelected(times){
-  /* Bản sao nằm ngay sau bản gốc: 1,2,3 → 1,1,2,2,3,3 (tệp nguyên vẹn: tệp, bản sao tệp, rồi tệp kế) */
+function dupPos(){const r=document.querySelector('input[name="dupPos"]:checked');return r?r.value:"end"}
+function duplicateSelected(times,mode){
+  if(mode===undefined)mode="after";
+  /* mode "after": bản sao ngay sau bản gốc 1,2,3 → 1,1,2,2,3,3 · mode "end": xuống cuối từng vòng 1,2,3 → 1,2,3,1,2,3 */
   const {whole,wholeKeys,loose}=duplicatePlan(),extra=Math.max(1,times-1);
+  if(mode==="end"){
+    pushHistory();
+    const lastOfG=new Map();pages.forEach((p,i)=>lastOfG.set(groupKey(p),i));
+    const looseIds=new Set(loose.map(p=>p.id)),looseByG=new Map();
+    loose.forEach(p=>{const k=groupKey(p);if(!looseByG.has(k))looseByG.set(k,[]);looseByG.get(k).push(p)});
+    const out=[],newSel=new Set();let pageCopies=0,fileCopies=0;
+    pages.forEach((p,i)=>{
+      out.push(p);
+      const k=groupKey(p),L=looseByG.get(k);
+      if(L&&lastOfG.get(k)===i){
+        for(let r=1;r<=extra;r++)L.forEach(x=>{const c=cloneItem(x);out.push(c);newSel.add(c.id);pageCopies++});
+      }
+    });
+    for(let r=1;r<=extra;r++)whole.forEach(g=>{
+      const nk="dup-"+crypto.randomUUID();
+      g.items.forEach(x=>{const c=cloneItem(x,{group:nk,name:copyName(x.name,extra>1?r+1:1)});out.push(c);newSel.add(c.id)});
+      if(openGroups.has(g.key))openGroups.add(nk);
+      fileCopies++;
+    });
+    pages=out;selectedPages=newSel;renderGrid();
+    const parts=[];if(fileCopies)parts.push(`${fileCopies} tệp mới`);if(pageCopies)parts.push(`${pageCopies} trang`);
+    showToast(`Đã nhân bản ×${times}: thêm ${parts.join(" và ")} xuống cuối`);
+    return;
+  }
   pushHistory();
   const lastOfGroup=new Map();pages.forEach((p,i)=>lastOfGroup.set(groupKey(p),i));
   const wholeByKey=new Map(whole.map(g=>[g.key,g]));
@@ -1149,19 +1212,21 @@ function dupUpdate(){
   const n=clamp(Math.round(Number($("dupN").value)||2),2,50),{whole,loose}=duplicatePlan(),extra=n-1;
   $("dupChips").querySelectorAll("button").forEach(b=>b.classList.toggle("primary",Number(b.dataset.n)===n));
   const f=whole.length*extra,p=loose.length*extra;
-  $("dupPreview").textContent=`×${n}: tạo thêm ${[f?f+" tệp mới":"",p?p+" trang":""].filter(Boolean).join(" và ")} (ngay sau bản gốc).`;
+  $("dupPreview").textContent=`×${n}: tạo thêm ${[f?f+" tệp mới":"",p?p+" trang":""].filter(Boolean).join(" và ")} (${dupPos()==="end"?"xếp xuống cuối, lần lượt từng vòng":"ngay sau bản gốc"}).`;
   return n;
 }
 function closeDup(){$("dupModal").classList.add("hidden")}
 $("dupChips").innerHTML=[2,3,4,5,6,8,10].map(n=>`<button class="btn" type="button" data-n="${n}">×${n}</button>`).join("");
 $("dupChips").onclick=e=>{const b=e.target.closest("button[data-n]");if(!b)return;$("dupN").value=b.dataset.n;dupUpdate()};
 $("dupN").addEventListener("input",dupUpdate);
+(()=>{try{const v=localStorage.getItem("pdfstudio_duppos");const r=document.querySelector('input[name="dupPos"][value="'+v+'"]');if(r)r.checked=true}catch(e){}})();
+document.querySelectorAll('input[name="dupPos"]').forEach(r=>r.addEventListener("change",()=>{try{localStorage.setItem("pdfstudio_duppos",dupPos())}catch(e){}dupUpdate()}));
 $("dupN").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("dupGo").click()}});
 $("dupClose").onclick=$("dupCancel").onclick=closeDup;
 $("dupGo").onclick=()=>{
   const n=dupUpdate(),{whole,loose}=duplicatePlan(),total=(whole.reduce((a,g)=>a+g.items.length,0)+loose.length)*(n-1);
   if(total>400&&!confirm(`Sẽ tạo thêm ${total} trang, có thể nặng máy. Tiếp tục?`))return;
-  closeDup();duplicateSelected(n);
+  closeDup();duplicateSelected(n,dupPos());
 };
 $("duplicateButton").onclick=()=>{
   if(!selectedPages.size)return showToast("Chọn trang hoặc tệp cần nhân bản");
@@ -1519,10 +1584,10 @@ $("rectCropButton").onclick=()=>{const indexes=selectedIndexes();if(!indexes.len
 $("closePreview").onclick=()=>{$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()};$("previewModal").onclick=e=>{if(e.target===$("previewModal")){$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}};
 $("previousPageButton").onclick=async()=>{if(previewIndex>0){previewIndex--;await renderPreview()}};
 $("nextPageButton").onclick=async()=>{if(previewIndex<pages.length-1){previewIndex++;await renderPreview()}};
-document.addEventListener("keydown",async e=>{if((e.ctrlKey||e.metaKey)&&!manualCropState&&!anyModalOpen()&&!$("app").classList.contains("hidden")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){const k=e.key.toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();undo();return}if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo();return}}if(e.key==="Escape"){if(saveCtx){finishSave(false);return}if(!$("dupModal").classList.contains("hidden")){closeDup();return}if(ccState){closeCardCrop();return}closeStamp();closeMerge();closeMove();closeMoveTo();closeFreeRot();$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}if(!$("previewModal").classList.contains("hidden")&&!manualCropState){if(e.key==="ArrowLeft"&&previewIndex>0){previewIndex--;await renderPreview()}if(e.key==="ArrowRight"&&previewIndex<pages.length-1){previewIndex++;await renderPreview()}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!$("app").classList.contains("hidden")&&!anyModalOpen()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();pages.forEach(p=>selectedPages.add(p.id));renderGrid()}});
+document.addEventListener("keydown",async e=>{if((e.ctrlKey||e.metaKey)&&!manualCropState&&!anyModalOpen()&&!$("app").classList.contains("hidden")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){const k=e.key.toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();undo();return}if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo();return}}if(e.key==="Escape"){if(saveCtx){finishSave(false);return}if(!$("dupModal").classList.contains("hidden")){closeDup();return}if(ccState){closeCardCrop();return}closeWeave();closeSplit();closeStamp();closeMerge();closeMove();closeMoveTo();closeFreeRot();$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}if(!$("previewModal").classList.contains("hidden")&&!manualCropState){if(e.key==="ArrowLeft"&&previewIndex>0){previewIndex--;await renderPreview()}if(e.key==="ArrowRight"&&previewIndex<pages.length-1){previewIndex++;await renderPreview()}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!$("app").classList.contains("hidden")&&!anyModalOpen()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();pages.forEach(p=>selectedPages.add(p.id));renderGrid()}});
 
 /* ====== DÙNG CHUNG: render trang thành canvas, lưu canvas thành trang PDF mới ====== */
-function anyModalOpen(){return ["previewModal","enhancePreviewModal","mergeModal","cardModal","stampModal","moveModal","moveToModal","editorModal","saveModal","dupModal","cardCropModal","freeRotModal"].some(id=>!$(id).classList.contains("hidden"))}
+function anyModalOpen(){return ["previewModal","enhancePreviewModal","mergeModal","cardModal","stampModal","moveModal","moveToModal","editorModal","saveModal","dupModal","splitModal","weaveModal","cardCropModal","freeRotModal"].some(id=>!$(id).classList.contains("hidden"))}
 async function renderItemCanvas(item,{dpi,maxSide,maxPx}={}){
   const d=sourceFor(item),p=await d.pdf.getPage(item.pageNum),rotation=((p.rotate||0)+item.rotation)%360;
   const vb=item.perspectiveCrop?undefined:cropViewBox(item,p);
@@ -2669,6 +2734,12 @@ setInterval(memTick,2000);
 $("memSave").checked=MEMSAVE;
 $("memSave").onchange=e=>{MEMSAVE=e.target.checked;try{localStorage.setItem("pdfstudio_memsave",MEMSAVE?"1":"0")}catch(_){}showToast(MEMSAVE?"Đã bật Tiết kiệm RAM (tối đa 8 triệu điểm ảnh/trang)":"Đã tắt Tiết kiệm RAM")};
 async function exportNormal(list=pages,fileName="PDF-Studio.pdf",numCfg=null){
+  const saved=await buildNormalPdf(list,numCfg);
+  if(!saved)return false;
+  return downloadBytes(saved,fileName);
+}
+async function buildNormalPdf(list,numCfg,o){
+  o=o||{};
   if(!list.length)throw Error("Chưa có trang");
   const out=await PDFDocument.create();
   /* Sao chép gộp: mỗi tệp nguồn chỉ gọi copyPages MỘT lần, nhờ vậy ảnh/phông dùng chung giữa các trang chỉ được ghi 1 lần (trước đây mỗi trang ghi lại toàn bộ tài nguyên chung → file phình to) */
@@ -2676,7 +2747,7 @@ async function exportNormal(list=pages,fileName="PDF-Studio.pdf",numCfg=null){
   /* want: docId → (số trang → số lần xuất hiện). Trang bị nhân đôi được sao chép ở lượt riêng để mỗi bản là một đối tượng độc lập. */
   list.forEach(it=>{if(it.perspectiveCrop||it.freeRot)return;let m=want.get(it.docId);if(!m)want.set(it.docId,m=new Map());m.set(it.pageNum,(m.get(it.pageNum)||0)+1)});
   let estBytes=0;for(const docId of want.keys()){const d=getDoc(docId);if(d)estBytes+=(d.size||0)*1.5}
-  if(!memGuard(estBytes+list.length*.5*1048576,"xuất"))return false;
+  if(o.guard!==false&&!memGuard(estBytes+list.length*.5*1048576,"xuất"))return false;
   for(const [docId,m] of want){
     const d=getDoc(docId);if(!d)continue;
     /* Nạp từng tệp → sao chép các trang cần → thả ngay, không giữ mọi tệp đã phân tích trong RAM cùng lúc */
@@ -2695,13 +2766,225 @@ async function exportNormal(list=pages,fileName="PDF-Studio.pdf",numCfg=null){
   for(let i=0;i<list.length;i++){
     const it=list[i];
     await appendNormalPage(out,it,i,pre);
-    setProgress((i+1)/list.length*100,`Đang xuất trang ${i+1}/${list.length}${it.perspectiveCrop?(it.cropMode==="rect"?" · cắt chữ nhật":" · nắn freeform"):""}`);
+    setProgress(o.label?(o.base+(i+1)/list.length*o.span):(i+1)/list.length*100,o.label?`${o.label} · trang ${i+1}/${list.length}`:`Đang xuất trang ${i+1}/${list.length}${it.perspectiveCrop?(it.cropMode==="rect"?" · cắt chữ nhật":" · nắn freeform"):""}`);
     await yieldTick();
   }
   if(numCfg)await applyPageNumbers(out,numCfg);
   const saved=await out.save();documents.forEach(d=>{d.lib=null}); /* nhả bản PDF đã phân tích để trả RAM */
-  return downloadBytes(saved,fileName);
+  return saved;
 }
+
+
+
+/* ====== XẾP XEN KẼ TỆP: tệp đã chọn xen vào giữa các tệp còn lại (1 2 3 4 + a b c d → 1 a 2 b 3 c 4 d) ====== */
+function wvPlan(){
+  const gs=getGroups(),sel=gs.filter(g=>g.items.some(p=>selectedPages.has(p.id))),rest=gs.filter(g=>!sel.includes(g));
+  const a=clamp(Math.round(Number($("wvA").value)||1),1,50),b=clamp(Math.round(Number($("wvB").value)||1),1,50),restFirst=$("wvFirst").value==="rest",order=[];
+  let i=0,j=0;
+  while(i<rest.length||j<sel.length){
+    const tr=()=>{for(let k=0;k<b&&i<rest.length;k++)order.push(rest[i++])},ts=()=>{for(let k=0;k<a&&j<sel.length;k++)order.push(sel[j++])};
+    if(restFirst){tr();ts()}else{ts();tr()}
+  }
+  return{sel,rest,order};
+}
+function wvUpdate(){
+  const r=wvPlan(),selSet=new Set(r.sel),pv=$("wvPrev");
+  pv.textContent="Thứ tự tệp mới: "+r.order.map(g=>(selSet.has(g)?"["+g.name+"]":g.name)).join(" → ")+"  (trong [ ] là tệp đã chọn)";
+}
+function openWeave(){
+  const gs=getGroups();
+  if(gs.length<2)return showToast("Cần ít nhất 2 tệp trong danh sách để xen kẽ");
+  const sel=gs.filter(g=>g.items.some(p=>selectedPages.has(p.id)));
+  if(!sel.length)return showToast("Hãy chọn các tệp cần xen vào (bấm chồng giấy, Ctrl+bấm để chọn nhiều tệp)");
+  if(sel.length===gs.length)return showToast("Đang chọn tất cả tệp – hãy bỏ chọn các tệp sẽ làm nền (1, 2, 3, 4…)");
+  $("wvInfo").textContent=`${sel.length} tệp đang chọn sẽ được xếp xen kẽ vào giữa ${gs.length-sel.length} tệp còn lại.`;
+  $("weaveModal").classList.remove("hidden");wvUpdate();
+}
+function closeWeave(){$("weaveModal").classList.add("hidden")}
+$("weaveButton").onclick=openWeave;$("wvClose").onclick=$("wvCancel").onclick=closeWeave;
+["wvA","wvB","wvFirst"].forEach(id=>{$(id).addEventListener("input",wvUpdate);$(id).addEventListener("change",wvUpdate)});
+$("wvGo").onclick=()=>{
+  const r=wvPlan(),by=new Map(r.order.map((g,i)=>[g.key,i]));
+  pushHistory();
+  pages=r.order.flatMap(g=>pages.filter(p=>groupKey(p)===g.key));
+  closeWeave();renderGrid();showToast(`Đã xen kẽ ${r.sel.length} tệp vào giữa ${r.rest.length} tệp còn lại`);
+};
+
+/* ====== TÁCH TRANG HÀNG LOẠT ====== */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+/* Tạo .zip kiểu "store" (không nén; PDF vốn đã nén) – không cần thư viện ngoài */
+function makeZip(files){
+  const te=new TextEncoder(),parts=[],cen=[];let off=0;
+  const now=new Date(),dt=((now.getFullYear()-1980)<<9|(now.getMonth()+1)<<5|now.getDate())&0xFFFF,tm=(now.getHours()<<11|now.getMinutes()<<5|(now.getSeconds()>>1))&0xFFFF;
+  for(const f of files){
+    const nm=te.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(lh.buffer,nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(ch.buffer,nm);
+    off+=30+nm.length+sz;
+  }
+  let cs=0;for(const p of cen)cs+=p.byteLength;
+  const en=new DataView(new ArrayBuffer(22));
+  en.setUint32(0,0x06054b50,true);en.setUint16(8,files.length,true);en.setUint16(10,files.length,true);en.setUint32(12,cs,true);en.setUint32(16,off,true);
+  return new Blob([...parts,...cen,en.buffer],{type:"application/zip"});
+}
+function spCleanName(n){return String(n).replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]+/g,"_").replace(/[\s.]+$/,"").trim()}
+/* Đọc ô nhập → [{name,pages:[chỉ số trong mảng pages]}] hoặc {error} */
+function spParse(){
+  const srcVal=$("spSrc").value,pool=srcVal==="all"?pages.slice():pages.filter(p=>String(groupKey(p))===srcVal);
+  const total=pool.length;if(!total)return{error:"Không có trang nào để tách"};
+  const lines=$("spText").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return{error:"Hãy nhập ít nhất một dòng, ví dụ 1-3: file 1"};
+  const used=new Set(),out=[];
+  for(let li=0;li<lines.length;li++){
+    const ln=lines[li],m=/^([^:=]*?)(?:\s*[:=]\s*(.*))?$/.exec(ln),rangeTxt=m[1],name=(m[2]||"").trim();
+    const r=parsePageRanges(rangeTxt,total);
+    if(r.error)return{error:`Dòng ${li+1}: ${r.error.replace(/\(tệp xuất có \d+ trang\)/,`(chỉ có ${total} trang)`)}`};
+    const idx=[];for(const [a,b] of r.ranges)for(let p=a;p<=b;p++)idx.push(p);
+    let base=spCleanName(name)||("File "+(li+1)),nm=base,k=2;
+    while(used.has(nm.toLowerCase()))nm=base+" ("+(k++)+")";
+    used.add(nm.toLowerCase());
+    out.push({name:nm,items:idx.map(p=>pool[p-1])});
+  }
+  return{files:out,total};
+}
+/* --- giao diện chọn trang trực quan khi tách --- */
+let spSel=new Set(),spLast=-1,spCards=[];
+function spPool(){const v=$("spSrc").value;return v==="all"?pages.slice():pages.filter(p=>String(groupKey(p))===v)}
+function spRangeStr(nums){
+  nums=[...nums].sort((a,b)=>a-b);const out=[];
+  for(let k=0;k<nums.length;){let j=k;while(j+1<nums.length&&nums[j+1]===nums[j]+1)j++;out.push(j>k?nums[k]+"-"+nums[j]:String(nums[k]));k=j+1}
+  return out.join(", ");
+}
+/* gán trang → số thứ tự file (bỏ qua dòng lỗi) */
+function spAssign(pool){
+  const m=new Map(),lines=$("spText").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  lines.forEach((ln,li)=>{
+    const mm=/^([^:=]*?)(?:\s*[:=]\s*(.*))?$/.exec(ln),r=parsePageRanges(mm[1],pool.length);if(r.error)return;
+    for(const [a,b] of r.ranges)for(let p=a;p<=b;p++){const it=pool[p-1];if(it&&!m.has(it.id))m.set(it.id,li+1)}
+  });
+  return{map:m,lines:lines.length};
+}
+function spPaint(){
+  const pool=spPool(),as=spAssign(pool);let un=[];
+  spCards.forEach((c,i)=>{
+    c.el.classList.toggle("sel",spSel.has(c.id));
+    const f=as.map.get(c.id);
+    if(f){c.bd.textContent="F"+f;c.bd.style.background=PILL_COLORS[(f-1)%PILL_COLORS.length];c.bd.style.display=""}
+    else{c.bd.style.display="none";un.push(i+1)}
+  });
+  const done=pool.length-un.length;
+  $("spStat").textContent=pool.length?`Đã gán ${done}/${pool.length} trang`+(spSel.size?` · đang chọn ${spSel.size}`:"")+(un.length?` · chưa gán: ${(s=>s.length>70?s.slice(0,70)+"…":s)(spRangeStr(un))}`:" ✓ đã gán hết"):"";
+}
+function spBuildGrid(){
+  if(typeof thumbIO!=="undefined"&&thumbIO)thumbIO.disconnect();
+  const grid=$("spGrid"),pool=spPool();grid.innerHTML="";spCards=[];
+  const ids=new Set(pool.map(p=>p.id));spSel=new Set([...spSel].filter(id=>ids.has(id)));
+  pool.forEach((p,i)=>{
+    const el=document.createElement("div");el.className="sp-card";
+    const tw=document.createElement("div"),cv=document.createElement("canvas"),bd=document.createElement("div"),nb=document.createElement("div");
+    tw.className="tw";tw.append(cv);bd.className="bd";bd.style.display="none";nb.textContent="Trang "+(i+1);nb.style.marginTop="3px";
+    el.append(tw,bd,nb);grid.append(el);spCards.push({el,id:p.id,bd});
+    el.onclick=e=>{
+      if(e.shiftKey&&spLast>=0){for(let k=Math.min(i,spLast);k<=Math.max(i,spLast);k++)spSel.add(spCards[k].id)}
+      else if(spSel.has(p.id))spSel.delete(p.id);else spSel.add(p.id);
+      spLast=i;spPaint();
+    };
+    el._tj={it:p,cv};
+    if(typeof thumbIO!=="undefined"&&thumbIO)thumbIO.observe(el);else thumbnail(p,cv).catch(()=>{});
+  });
+  spLast=-1;spPaint();
+}
+function spUpdate(){
+  spPaint();
+  const r=spParse(),info=$("spInfo");
+  if(r.error){info.textContent=r.error;info.style.background="#ffe1e2";info.style.color="#b3261e";return false}
+  info.style.background="";info.style.color="";
+  const n=r.files.reduce((a,f)=>a+f.items.length,0);
+  info.textContent=`Sẽ tạo ${r.files.length} file PDF (${n} trang trên tổng ${r.total}): `+r.files.slice(0,6).map(f=>`${f.name}.pdf (${f.items.length} tr.)`).join(" · ")+(r.files.length>6?" · …":"");
+  return true;
+}
+function openSplit(){
+  if(!pages.length)return showToast("Hãy thêm PDF hoặc ảnh trước");
+  const sel=$("spSrc"),groups=getGroups(),cur=sel.value;sel.innerHTML="";
+  const o0=document.createElement("option");o0.value="all";o0.textContent=`Toàn bộ danh sách (${pages.length} trang, đánh số liên tục)`;sel.append(o0);
+  if(groups.length>=2)groups.forEach(g=>{const o=document.createElement("option");o.value=String(g.key);o.textContent=`Chỉ tệp “${g.name}” (${g.items.length} trang)`;sel.append(o)});
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  const can=typeof window.showDirectoryPicker==="function";
+  if(!$("spZip").dataset.init){$("spZip").checked=!can;$("spZip").dataset.init="1"}
+  $("spZip").disabled=!can;if(!can)$("spZip").checked=true;
+  $("spHint").textContent=can?"Bấm tách → chọn 1 thư mục → tất cả file được ghi vào đó":"Trình duyệt không cho chọn thư mục → các file được gói vào 1 .zip";
+  $("splitModal").classList.remove("hidden");
+  spBuildGrid();spUpdate(); /* nội dung đã nhập trước đó vẫn được giữ nguyên */
+}
+function closeSplit(){$("splitModal").classList.add("hidden")}
+$("splitButton").onclick=openSplit;
+$("spClose").onclick=$("spCancel").onclick=closeSplit;
+$("spText").addEventListener("input",spUpdate);
+$("spSrc").addEventListener("change",()=>{spSel.clear();spBuildGrid();spUpdate()});
+$("spAddSel").onclick=()=>{
+  if(!spSel.size)return showToast("Hãy bấm chọn các trang cần tách ở khung phía trên");
+  const pool=spPool(),nums=[];pool.forEach((p,i)=>{if(spSel.has(p.id))nums.push(i+1)});
+  const ta=$("spText"),cur=ta.value.replace(/\s+$/,""),n=cur?cur.split(/\r?\n/).filter(l=>l.trim()).length:0,name=$("spName").value.trim()||("File "+(n+1));
+  ta.value=(cur?cur+"\n":"")+spRangeStr(nums)+": "+name;
+  spSel.clear();$("spName").value="";spLast=-1;spUpdate();ta.scrollTop=ta.scrollHeight;
+};
+$("spName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("spAddSel").click()}});
+$("spFromMain").onclick=()=>{
+  const pool=spPool(),ids=pool.filter(p=>selectedPages.has(p.id)).map(p=>p.id);
+  if(!ids.length)return showToast("Chưa có trang nào được chọn ở danh sách chính (hoặc không thuộc phạm vi đang đánh số)");
+  spSel=new Set(ids);spPaint();showToast(`Đã lấy ${ids.length} trang · bấm “＋ Thêm thành 1 file”`);
+};
+$("spPickRest").onclick=()=>{
+  const as=spAssign(spPool());spSel=new Set(spPool().filter(p=>!as.map.has(p.id)).map(p=>p.id));spPaint();
+  if(!spSel.size)showToast("Mọi trang đều đã được gán");
+};
+$("spClearSel").onclick=()=>{spSel.clear();spPaint()};
+$("spClearText").onclick=()=>{if(!$("spText").value.trim()||confirm("Xóa toàn bộ danh sách file đã nhập?")){$("spText").value="";spUpdate()}};
+$("spFill").onclick=()=>{
+  const total=spPool().length,n=clamp(Math.round(Number($("spEvery").value)||1),1,Math.max(1,total)),L=[];
+  for(let a=1,k=1;a<=total;a+=n,k++){const b=Math.min(total,a+n-1);L.push(`${a===b?a:a+"-"+b}: file ${k}`)}
+  $("spText").value=L.join("\n");spUpdate();
+};
+$("spGo").onclick=async()=>{
+  if(busy)return;
+  const r=spParse();if(r.error)return showToast(r.error);
+  const wantZip=$("spZip").checked||typeof window.showDirectoryPicker!=="function";
+  let dir=null;
+  if(!wantZip){ /* phải gọi ngay trong lúc bấm chuột để trình duyệt cho phép */
+    try{dir=await window.showDirectoryPicker({mode:"readwrite"})}
+    catch(e){if(e&&e.name==="AbortError")return;console.warn(e);showToast("Không mở được hộp chọn thư mục, chuyển sang gói .zip")}
+  }
+  closeSplit();setBusy(true);
+  try{
+    const N=r.files.length,zipFiles=[];let saved=0;
+    for(let i=0;i<N;i++){
+      const f=r.files[i],bytes=await buildNormalPdf(f.items,null,{guard:i===0,label:`Tách file ${i+1}/${N} “${f.name}”`,base:i/N*100,span:100/N});
+      if(!bytes)throw Error("Đã dừng do thiếu bộ nhớ");
+      if(dir){
+        let nm=f.name+".pdf",k=2;
+        for(;;){ /* không ghi đè tệp đã có trong thư mục */
+          try{await dir.getFileHandle(nm);nm=f.name+" ("+(k++)+").pdf"}catch(e){break}
+        }
+        const h=await dir.getFileHandle(nm,{create:true}),w=await h.createWritable();await w.write(bytes);await w.close();saved++;
+      }else zipFiles.push({name:f.name+".pdf",data:new Uint8Array(bytes)});
+      await yieldTick();
+    }
+    if(dir)showToast(`Đã lưu ${saved} file PDF vào thư mục đã chọn`);
+    else{
+      setProgress(100,"Đang đóng gói .zip...");
+      const ok=await downloadBytes(makeZip(zipFiles),"PDF-Studio-tach-trang.zip","application/zip");
+      showToast(ok?`Đã lưu ${N} file PDF trong 1 file .zip`:"Đã hủy lưu tệp");
+    }
+  }catch(e){console.error(e);showToast("Lỗi tách trang: "+e.message)}
+  finally{setBusy(false);setTimeout(()=>$("progressArea").classList.add("hidden"),1500)}
+};
 
 /* ====== KHỬ BÓNG v2: chia cho "bản đồ nền giấy" ====== */
 function morph1D(a,off,stride,n,r,isMax,o,ooff,ostride,dq){
