@@ -235,7 +235,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 </div></div>
 
 <div class="app hidden" id="app">
-<header class="header"><div class="brand"><div class="brand-icon">📄</div><div><h1>PDF Studio Ver 8.1</h1><small>Quản lý, chỉnh sửa và làm đẹp PDF</small></div></div>
+<header class="header"><div class="brand"><div class="brand-icon">📄</div><div><h1>PDF Studio Ver 9.0</h1><small>Quản lý, chỉnh sửa và làm đẹp PDF</small></div></div>
 <div class="header-actions"><span class="mem-chip" id="memChip" title="Ước lượng bộ nhớ đang dùng của tab này">RAM …</span><label class="btn mem-save" title="Giới hạn số điểm ảnh khi xử lý mỗi trang (8 triệu) để đỡ tốn RAM; ảnh có thể kém nét hơn một chút với trang rất lớn"><input type="checkbox" id="memSave"> Tiết kiệm RAM</label><button class="btn" id="editorButton" title="Mở trình soạn thảo văn bản kiểu Word">📝 Soạn văn bản</button><button class="btn" id="addFilesButton">＋ Thêm tệp</button><button class="btn primary" id="exportButton">Xuất PDF ↓</button></div></header>
 <nav class="feature-bar" id="featureBar" aria-label="Công cụ làm đẹp tài liệu">
 <button class="btn feat-btn" type="button" data-feat="tonePanel">🔆 Độ nét &amp; sáng</button><button class="btn feat-btn" type="button" data-feat="magicPanel">🎨 Magic Color</button><button class="btn feat-btn" type="button" data-feat="wmPanel">💧 Xóa watermark</button><button class="btn feat-btn" type="button" data-feat="hlPanel">🖍 Bỏ vùng bôi màu</button><button class="btn feat-btn" type="button" data-feat="compressPanel">🗜 Giảm dung lượng</button>
@@ -311,7 +311,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <span class="sep"></span>
 <button class="btn primary" id="moveToButton" title="Chọn trang rồi chuyển sang tệp/vị trí bất kỳ (kể cả sang tệp khác)">⇄ Chuyển trang đến…</button><button class="btn primary" id="weaveButton" title="Xếp xen kẽ các trang đang chọn vào giữa các trang của tệp khác (vd chọn 1234, xen vào 5678 → 1 5 2 6 3 7 4 8)">🔀 Xen kẽ</button><button class="btn" id="moveLeftButton" title="Dời các trang đã chọn lên trước 1 vị trí (ở đầu tệp thì chuyển sang cuối tệp trước)">◀ Lùi</button><button class="btn" id="moveRightButton" title="Dời các trang đã chọn ra sau 1 vị trí (ở cuối tệp thì chuyển sang đầu tệp sau)">Tiến ▶</button>
 <span class="sep"></span>
-<button class="btn primary" id="autoCropButton" title="Tự tìm 4 góc tờ giấy rồi mở khung để bạn chỉnh lại">🪄 Tự nhận diện</button><button class="btn primary" id="manualCropButton" title="Kéo 4 góc độc lập, nắn thẳng thành chữ nhật khi xuất">✂ Cắt freeform</button><button class="btn primary" id="rectCropButton" title="Khung hình chữ nhật, kéo góc/cạnh để chỉnh">▭ Cắt chữ nhật</button><button class="btn" id="mergeButton" title="Chọn 2 trang/ảnh trở lên rồi ghép vào 1 trang">▦ Ghép vào 1 trang</button><button class="btn primary" id="cardButton" title="Tự nhận diện thẻ (CCCD, thẻ cư trú, bằng lái…) trên trang quét rồi ghép mặt trước ở trên, mặt sau ở dưới vào 1 trang">🪪 Ghép thẻ</button><button class="btn" id="copyCropButton" title="Sao chép vùng đã cắt vào clipboard, rồi dán (Ctrl+V) lên trang khác">📋 Sao chép vùng cắt</button><button class="btn" id="moveCropButton" title="Sau khi cắt, kéo vùng đã cắt đến vị trí khác trong trang">✥ Di chuyển vùng cắt</button><button class="btn primary" id="freeRotButton" title="Sau khi cắt, xoay ảnh theo góc bất kỳ (kéo thanh trượt hoặc nhập số độ)">🔄 Xoay tự do</button><button class="btn" id="stampButton" title="Chèn ảnh (chữ ký, con dấu...) lên trang đã chọn. Cũng có thể dán bằng Ctrl+V">🖼 Chèn ảnh</button><button class="btn" id="rotateButton">↻ Xoay</button><button class="btn" id="duplicateButton">▣ Nhân đôi</button><button class="btn danger" id="deleteButton">✕ Xóa</button><span class="spacer"></span><button class="btn" id="clearButton">Xóa tất cả</button></div>
+<button class="btn primary" id="autoCropButton" title="Tự tìm 4 góc tờ giấy rồi mở khung để bạn chỉnh lại">🪄 Tự nhận diện</button><button class="btn primary" id="manualCropButton" title="Kéo 4 góc độc lập, nắn thẳng thành chữ nhật khi xuất">✂ Cắt freeform</button><button class="btn primary" id="rectCropButton" title="Khung hình chữ nhật, kéo góc/cạnh để chỉnh">▭ Cắt chữ nhật</button><button class="btn" id="mergeButton" title="Chọn 2 trang/ảnh trở lên rồi ghép vào 1 trang">▦ Ghép vào 1 trang</button><button class="btn primary" id="cardButton" title="Tự nhận diện thẻ (CCCD, thẻ cư trú, bằng lái…) trên trang quét rồi ghép mặt trước ở trên, mặt sau ở dưới vào 1 trang">🪪 Ghép thẻ</button><button class="btn" id="copyCropButton" title="Sao chép vùng đã cắt vào clipboard, rồi dán (Ctrl+V) lên trang khác">📋 Sao chép vùng cắt</button><button class="btn" id="moveCropButton" title="Sau khi cắt, kéo vùng đã cắt đến vị trí khác trong trang">✥ Di chuyển vùng cắt</button><button class="btn primary" id="freeRotButton" title="Sau khi cắt, xoay ảnh theo góc bất kỳ (kéo thanh trượt hoặc nhập số độ)">🔄 Xoay tự do</button><button class="btn primary" id="regionRotButton" title="Chọn một vùng trên trang rồi xoay riêng vùng đó theo góc bất kỳ, phần còn lại giữ nguyên. Áp dụng cho 1 hoặc nhiều trang">⟲ Xoay vùng</button><button class="btn" id="stampButton" title="Chèn ảnh (chữ ký, con dấu...) lên trang đã chọn. Cũng có thể dán bằng Ctrl+V">🖼 Chèn ảnh</button><button class="btn" id="rotateButton">↻ Xoay</button><button class="btn" id="duplicateButton">▣ Nhân đôi</button><button class="btn danger" id="deleteButton">✕ Xóa</button><span class="spacer"></span><button class="btn" id="clearButton">Xóa tất cả</button></div>
 <div class="muted" style="margin:-4px 0 12px">💡 Chuyển trang: <b>kéo thả</b> trang (hoặc nhiều trang đã chọn) vào vị trí bất kỳ — thả lên <b>chồng giấy</b> của tệp khác để đưa vào cuối tệp đó. Hoặc chọn trang rồi bấm <b>⇄ Chuyển trang đến…</b> để chọn tệp và vị trí chính xác.</div>
 <div id="groupBar" class="group-bar hidden"></div><div id="pageGrid" class="page-grid hidden"></div><div id="emptyState" class="empty-state"><div class="big-icon">📑</div><h3>Chưa có tài liệu nào</h3><p>Thêm PDF hoặc hình ảnh để bắt đầu.</p></div></section>
 
@@ -330,6 +330,7 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <button class="btn" id="startRectCrop">▭ Cắt chữ nhật</button>
 <button class="btn" id="moveCropPrev" title="Kéo vùng đã cắt đến vị trí khác trong trang">✥ Di chuyển vùng cắt</button>
 <button class="btn" id="freeRotPrev" title="Xoay trang/vùng đã cắt theo góc bất kỳ">🔄 Xoay tự do</button>
+<button class="btn" id="regionRotPrev" title="Chọn một vùng trên trang này rồi xoay riêng vùng đó">⟲ Xoay vùng</button>
 <button class="btn hidden" id="autoDetectCrop" title="Tự tìm 4 góc tờ giấy">🪄 Tự nhận diện</button>
 <button class="btn primary hidden" id="applyManualCrop">Áp dụng khung</button>
 <button class="btn hidden" id="cancelManualCrop">Hủy</button>
@@ -493,6 +494,44 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 </div>
 <div class="modal-footer"><span class="muted">Số dương: xoay theo chiều kim đồng hồ · phần trống ở góc được tô trắng · áp dụng cho trang đang chọn đầu tiên</span><span style="display:flex;gap:8px"><button class="btn" id="frReset" type="button">↺ Đặt lại 0°</button><button class="btn" id="frCancel" type="button">Hủy</button><button class="btn primary" id="frApply" type="button">Áp dụng</button></span></div>
 </div></div>
+<div class="modal hidden" id="rrModal"><div class="modal-box" style="width:min(1100px,100%)">
+<div class="modal-header"><div class="modal-title">⟲ Xoay vùng đã chọn <span class="muted" id="rrPageInfo" style="font-weight:400;margin-left:8px"></span></div><button class="close-btn" id="rrClose" type="button">×</button></div>
+<div class="preview-area" style="max-height:52vh"><div id="rrStage" style="position:relative;display:inline-block;line-height:0;max-width:100%;touch-action:none">
+<canvas id="rrCanvas" style="display:block;background:#fff"></canvas>
+<svg id="rrSvg" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair"></svg>
+</div></div>
+<div style="padding:10px 16px 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<button class="btn" type="button" id="rrPrevPage" title="Xem trang trước để chọn vùng (giữ nguyên khung và góc)">← Trang</button><button class="btn" type="button" id="rrNextPage">Trang →</button><span class="sep" style="width:1px;height:26px;background:var(--border)"></span>
+<button class="btn" type="button" data-rr="-90">↺ 90°</button><button class="btn" type="button" data-rr="-1">−1°</button><button class="btn" type="button" data-rr="-0.1">−0,1°</button>
+<input type="range" id="rrRange" min="-180" max="180" step="0.1" value="0" style="flex:1;min-width:160px">
+<button class="btn" type="button" data-rr="0.1">+0,1°</button><button class="btn" type="button" data-rr="1">+1°</button><button class="btn" type="button" data-rr="90">90° ↻</button>
+<input type="number" id="rrNum" min="-180" max="180" step="0.1" value="0" style="width:84px;padding:9px;border:1px solid var(--border);border-radius:8px"><span class="muted">độ</span>
+</div>
+<div style="padding:4px 16px 10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center">
+<label class="opt-check" style="margin:0" title="Chữ nhật: khung thẳng góc. Bo góc: khung có góc tròn, vừa khít viền quyển hộ chiếu, thẻ…">Hình dạng vùng:&nbsp;<select id="rrShape" style="padding:7px;border:1px solid var(--border);border-radius:8px"><option value="rect">▭ Chữ nhật</option><option value="round">▢ Bo góc</option></select></label>
+<label class="opt-check hidden" id="rrRadWrap" style="margin:0">Độ bo:&nbsp;<input type="range" id="rrRad" min="1" max="50" step="1" value="6" style="width:110px"><span class="muted" id="rrRadVal">6%</span></label>
+<label class="opt-check" style="margin:0">Nền phần trống:&nbsp;<select id="rrFill" style="padding:7px;border:1px solid var(--border);border-radius:8px"><option value="auto">Tự động (màu giấy quanh vùng)</option><option value="white">Trắng</option><option value="custom">Chọn màu…</option></select><input type="color" id="rrColor" value="#ffffff" class="hidden" style="width:38px;height:30px;padding:0;border:1px solid var(--border);border-radius:6px"></label>
+<label class="opt-check" style="margin:0" title="Phóng vùng vừa đủ để góc không bị hở khi xoay"><input type="checkbox" id="rrFit"> Phóng vừa để lấp đầy khung</label>
+<label class="opt-check" style="margin:0" title="Bật: nội dung xoay hiển thị trọn vẹn, không bị cắt (vd xoay ngang quyển hộ chiếu). Tắt: nội dung xoay bị cắt gọn trong khung, phần ngoài khung giữ nguyên tuyệt đối"><input type="checkbox" id="rrOver" checked> Không cắt (hiện trọn nội dung đã xoay)</label>
+<label class="opt-check" style="margin:0" title="Đưa nền giấy (ố vàng, xám, bóng mờ của bản scan) về trắng tinh trên toàn trang; bìa đỏ, chữ nhũ vàng, nội dung tối/màu giữ nguyên"><input type="checkbox" id="rrWhite" checked> Làm trắng nền giấy</label>
+<label class="opt-check" style="margin:0" title="Tẩy trắng vệt đen/xám của máy scan sát 4 mép trang và các đốm bụi nằm riêng lẻ. Nội dung có màu được giữ nguyên"><input type="checkbox" id="rrEdge" checked> Xóa viền đen &amp; đốm bụi</label>
+<label class="opt-check" style="margin:0" title="Bề rộng dải mép được tẩy, tính theo % cạnh ngắn của trang. Tăng lên nếu còn sót viền, giảm nếu mất chữ sát mép">Rộng mép:&nbsp;<input type="number" id="rrEdgeW" min="0" max="10" step="0.5" value="2.5" style="width:70px;padding:7px;border:1px solid var(--border);border-radius:8px">&nbsp;%</label>
+<label class="opt-check" style="margin:0"><input type="checkbox" id="rrGrid" checked> Hiện lưới căn thẳng</label>
+</div>
+<div style="padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px dashed var(--border);padding-top:10px">
+<b style="font-size:13px">Áp dụng cho:</b>
+<select id="rrScope" style="padding:8px;border:1px solid var(--border);border-radius:8px">
+<option value="current">Chỉ trang đang xem</option>
+<option value="selected">Các trang đang chọn</option>
+<option value="file">Tất cả trang của tệp này</option>
+<option value="range">Khoảng trang trong tệp này…</option>
+<option value="all">Tất cả trang của mọi tệp</option>
+</select>
+<input type="text" id="rrRangeText" class="hidden" placeholder="vd 1-3, 5, 8-10" style="width:170px;padding:8px;border:1px solid var(--border);border-radius:8px">
+<span class="muted" id="rrScopeInfo"></span>
+</div>
+<div class="modal-footer"><span class="muted">Kéo trên trang để vẽ vùng · kéo trong khung để di chuyển (đã xoay: dời cả nội dung) · kéo góc/cạnh để đổi cỡ · kéo chấm tím phía trên để xoay tự do (giữ Shift: nhảy 15°) · số dương: xoay theo chiều kim đồng hồ · khung/góc được áp theo tỉ lệ % của từng trang · trang sẽ thành ảnh sau khi áp dụng</span><span style="display:flex;gap:8px"><button class="btn" id="rrReset" type="button">↺ Bỏ vùng &amp; góc</button><button class="btn" id="rrCancel" type="button">Hủy</button><button class="btn" id="rrKeep" type="button" title="Giữ nguyên vùng đã chọn, mọi thứ ngoài vùng thành trắng (không cần xoay)">💾 Lưu, làm trắng ngoài vùng</button><button class="btn primary" id="rrApply" type="button">Áp dụng</button></span></div>
+</div></div>
 <!-- Trình soạn thảo văn bản -->
 <div class="modal hidden" id="editorModal"><div class="modal-box ed-box">
 <div class="modal-header"><div class="modal-title">📝 Soạn văn bản</div>
@@ -653,7 +692,7 @@ $("loginButton").onclick=login;$("passwordInput").onkeydown=e=>{if(e.key==="Ente
 function showToast(m){const el=$("toast");el.textContent=m;el.classList.remove("hidden");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.add("hidden"),3000)}
 let fxCancel=false;
 function setProgress(p,m){if(fxCancel){fxCancel=false;throw Error("Đã hủy xử lý")}$("progressArea").classList.remove("hidden");$("progressFill").style.width=p+"%";$("progressText").textContent=m;document.title=Math.round(p)+"% · "+TITLE0}
-function setBusy(v){busy=v;holdLock(v);if(!v)document.title=TITLE0;try{memTick()}catch(e){}if(v)fxCancel=false;["addFilesButton","exportButton","toneExportButton","tonePreviewButton","hlExportButton","hlPreviewButton","wmExportButton","wmPreviewButton","compressExportButton","rotateButton","duplicateButton","deleteButton","clearButton","selectAllButton","saveSelectedButton","printSelectedButton","editorButton","manualCropButton","autoCropButton","rectCropButton","mergeButton","cardButton","stampButton","moveCropButton","copyCropButton","moveCropPrev","freeRotButton","freeRotPrev","applyManualCrop","autoDetectCrop","startManualCrop","startRectCrop","moveToButton","moveLeftButton","moveRightButton","splitButton","weaveButton"].forEach(id=>$(id).disabled=v);updateHistoryButtons()}
+function setBusy(v){busy=v;holdLock(v);if(!v)document.title=TITLE0;try{memTick()}catch(e){}if(v)fxCancel=false;["addFilesButton","exportButton","toneExportButton","tonePreviewButton","hlExportButton","hlPreviewButton","wmExportButton","wmPreviewButton","compressExportButton","rotateButton","duplicateButton","deleteButton","clearButton","selectAllButton","saveSelectedButton","printSelectedButton","editorButton","manualCropButton","autoCropButton","rectCropButton","mergeButton","cardButton","stampButton","moveCropButton","copyCropButton","moveCropPrev","freeRotButton","freeRotPrev","regionRotButton","regionRotPrev","applyManualCrop","autoDetectCrop","startManualCrop","startRectCrop","moveToButton","moveLeftButton","moveRightButton","splitButton","weaveButton"].forEach(id=>$(id).disabled=v);updateHistoryButtons()}
 function getDoc(id){return documents.find(d=>d.id===id)}
 function sourceFor(item){const d=getDoc(item.docId);if(!d)throw Error("Không tìm thấy tài liệu nguồn");return d}
 function updateSaveButton(){updateEnhanceInfo();const b=$("saveSelectedButton"),pb=$("printSelectedButton");if(!b)return;const n=selectedPages.size;b.textContent=n?`💾 Lưu ${n} trang đã chọn`:"💾 Lưu trang đã chọn";if(pb)pb.textContent=n?`🖨 In ${n} trang đã chọn`:"🖨 In trang đã chọn"}
@@ -1584,10 +1623,10 @@ $("rectCropButton").onclick=()=>{const indexes=selectedIndexes();if(!indexes.len
 $("closePreview").onclick=()=>{$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()};$("previewModal").onclick=e=>{if(e.target===$("previewModal")){$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}};
 $("previousPageButton").onclick=async()=>{if(previewIndex>0){previewIndex--;await renderPreview()}};
 $("nextPageButton").onclick=async()=>{if(previewIndex<pages.length-1){previewIndex++;await renderPreview()}};
-document.addEventListener("keydown",async e=>{if((e.ctrlKey||e.metaKey)&&!manualCropState&&!anyModalOpen()&&!$("app").classList.contains("hidden")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){const k=e.key.toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();undo();return}if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo();return}}if(e.key==="Escape"){if(saveCtx){finishSave(false);return}if(!$("dupModal").classList.contains("hidden")){closeDup();return}if(ccState){closeCardCrop();return}closeWeave();closeSplit();closeStamp();closeMerge();closeMove();closeMoveTo();closeFreeRot();$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}if(!$("previewModal").classList.contains("hidden")&&!manualCropState){if(e.key==="ArrowLeft"&&previewIndex>0){previewIndex--;await renderPreview()}if(e.key==="ArrowRight"&&previewIndex<pages.length-1){previewIndex++;await renderPreview()}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!$("app").classList.contains("hidden")&&!anyModalOpen()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();pages.forEach(p=>selectedPages.add(p.id));renderGrid()}});
+document.addEventListener("keydown",async e=>{if((e.ctrlKey||e.metaKey)&&!manualCropState&&!anyModalOpen()&&!$("app").classList.contains("hidden")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){const k=e.key.toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();undo();return}if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo();return}}if(e.key==="Escape"){if(saveCtx){finishSave(false);return}if(!$("dupModal").classList.contains("hidden")){closeDup();return}if(ccState){closeCardCrop();return}closeWeave();closeSplit();closeStamp();closeMerge();closeMove();closeMoveTo();closeFreeRot();closeRR();$("previewModal").classList.add("hidden");manualCropState=null;exitManualCropMode()}if(!$("previewModal").classList.contains("hidden")&&!manualCropState){if(e.key==="ArrowLeft"&&previewIndex>0){previewIndex--;await renderPreview()}if(e.key==="ArrowRight"&&previewIndex<pages.length-1){previewIndex++;await renderPreview()}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!$("app").classList.contains("hidden")&&!anyModalOpen()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();pages.forEach(p=>selectedPages.add(p.id));renderGrid()}});
 
 /* ====== DÙNG CHUNG: render trang thành canvas, lưu canvas thành trang PDF mới ====== */
-function anyModalOpen(){return ["previewModal","enhancePreviewModal","mergeModal","cardModal","stampModal","moveModal","moveToModal","editorModal","saveModal","dupModal","splitModal","weaveModal","cardCropModal","freeRotModal"].some(id=>!$(id).classList.contains("hidden"))}
+function anyModalOpen(){return ["previewModal","enhancePreviewModal","mergeModal","cardModal","stampModal","moveModal","moveToModal","editorModal","saveModal","dupModal","splitModal","weaveModal","cardCropModal","freeRotModal","rrModal"].some(id=>!$(id).classList.contains("hidden"))}
 async function renderItemCanvas(item,{dpi,maxSide,maxPx}={}){
   const d=sourceFor(item),p=await d.pdf.getPage(item.pageNum),rotation=((p.rotate||0)+item.rotation)%360;
   const vb=item.perspectiveCrop?undefined:cropViewBox(item,p);
@@ -2254,6 +2293,358 @@ $("frApply").onclick=()=>{
   if(s.angle)it.freeRot=s.angle;else delete it.freeRot;
   const a=s.angle;closeFreeRot();renderGrid();showToast(a?`Đã xoay ${a}°`:"Đã đặt lại góc xoay");
 };
+
+
+/* ====== XOAY VÙNG: chọn 1 vùng → xoay tự do riêng vùng đó → áp dụng cho 1 hoặc nhiều trang ====== */
+let rrState=null;
+const RR_H=[[-1,-1,"nwse-resize"],[0,-1,"ns-resize"],[1,-1,"nesw-resize"],[1,0,"ew-resize"],[1,1,"nwse-resize"],[0,1,"ns-resize"],[-1,1,"nesw-resize"],[-1,0,"ew-resize"]];
+function rrOpts(){const w=$("rrWhite").checked;return{fill:w?"white":$("rrFill").value,color:$("rrColor").value,fit:$("rrFit").checked,over:$("rrOver").checked,white:w,edge:$("rrEdge").checked,edgeW:clamp(Number($("rrEdgeW").value)||0,0,10)/100,round:$("rrShape").value==="round",rad:(Number($("rrRad").value)||6)/100}}
+/* dải lân cận quanh vị trí cũ (điểm ảnh): nơi còn bóng đổ/vệt mép của quyển cũ */
+function rrZone(R,cv){const m=Math.round(Math.min(R.w,R.h)*.035+Math.max(cv.width,cv.height)*.004);return{x0:Math.max(0,R.x-m),y0:Math.max(0,R.y-m),x1:Math.min(cv.width,R.x+R.w+m),y1:Math.min(cv.height,R.y+R.h+m)}}
+/* xoá mọi điểm xám (gần như không có màu: bóng, vệt đen mép) trong dải lân cận → trắng. Làm TRƯỚC khi dán phần đã xoay nên không ảnh hưởng quyển mới */
+function rrCleanZone(cv,Z){
+  const ctx=cv.getContext("2d",{willReadFrequently:true}),w=Z.x1-Z.x0,h=Z.y1-Z.y0;if(w<1||h<1)return;
+  const im=ctx.getImageData(Z.x0,Z.y0,w,h),d=im.data;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2],c=Math.max(r,g,b)-Math.min(r,g,b);
+    if(c>=55)continue;
+    const f=c<=30?1:(55-c)/25;
+    d[i]=r+(255-r)*f;d[i+1]=g+(255-g)*f;d[i+2]=b+(255-b)*f;
+  }
+  ctx.putImageData(im,Z.x0,Z.y0);
+}
+/* kéo điểm ảnh sáng và ít màu (nền giấy) về trắng trên toàn trang; điểm tối hoặc có màu (bìa, nhũ vàng, chữ) giữ nguyên */
+function rrWhiten(cv){
+  const ctx=cv.getContext("2d",{willReadFrequently:true}),W=cv.width,H=cv.height,im=ctx.getImageData(0,0,W,H),d=im.data;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2],m=Math.min(r,g,b);if(m<135)continue;
+    let f=m>=195?1:(m-135)/60;f=f*f*(3-2*f);
+    d[i]=r+(255-r)*f;d[i+1]=g+(255-g)*f;d[i+2]=b+(255-b)*f;
+  }
+  ctx.putImageData(im,0,0);
+}
+/* tẩy vệt scan ở 4 mép trang + đốm bụi đứng lẻ. Chạy trên trang GỐC, trước khi chụp vùng, để vết bẩn không bị xoay theo */
+function rrCleanEdges(cv,pct){
+  const ctx=cv.getContext("2d",{willReadFrequently:true}),W=cv.width,H=cv.height,im=ctx.getImageData(0,0,W,H),d=im.data;
+  const white=p=>{const i=p*4;d[i]=d[i+1]=d[i+2]=d[i+3]=255};
+  /* 1) dải mép: mọi điểm không có màu → trắng */
+  const B=Math.round(Math.min(W,H)*pct);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(x>=B&&x<W-B&&y>=B&&y<H-B){x=W-B-1;continue}
+    const i=(y*W+x)*4;
+    if(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<55)white(y*W+x);
+  }
+  /* 2) đốm bụi: cụm điểm tối rất nhỏ, xung quanh gần như không có mực (dấu chấm, dấu thanh cạnh chữ được giữ) */
+  const N=W*H,ink=new Uint8Array(N),seen=new Uint8Array(N),stack=new Int32Array(N);
+  for(let p=0;p<N;p++){const i=p*4;if(Math.min(d[i],d[i+1],d[i+2])<215)ink[p]=1}
+  const S=Math.max(3,Math.round(Math.max(W,H)*.0045)),G=S*2,limit=S*S*.3,specks=[];
+  for(let start=0;start<N;start++){
+    if(!ink[start]||seen[start])continue;
+    let top=0,x0=W,x1=0,y0=H,y1=0,n=0;const px=[];
+    stack[top++]=start;seen[start]=1;
+    while(top){
+      const p=stack[--top],x=p%W,y=(p-x)/W;n++;
+      if(px.length<=S*S)px.push(p);
+      if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;
+        const q=ny*W+nx;if(ink[q]&&!seen[q]){seen[q]=1;stack[top++]=q}
+      }
+    }
+    if(x1-x0>=S||y1-y0>=S)continue;
+    let around=0;
+    for(let y=Math.max(0,y0-G);y<=Math.min(H-1,y1+G);y++)for(let x=Math.max(0,x0-G);x<=Math.min(W-1,x1+G);x++)around+=ink[y*W+x];
+    if(around-n<=limit)specks.push({px,x0,y0,x1,y1});
+  }
+  /* xoá cả quầng xám nhạt quanh đốm */
+  for(const k of specks)for(const p of k.px){
+    const x=p%W,y=(p-x)/W;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<W&&ny<H)white(ny*W+nx)}
+  }
+  ctx.putImageData(im,0,0);
+}
+/* hộp điểm ảnh (làm tròn để mép khung không bị lem) */
+function rrPx(r,W,H){
+  const x0=clamp(Math.round(Math.min(r.x0,r.x1)*W),0,W-1),y0=clamp(Math.round(Math.min(r.y0,r.y1)*H),0,H-1);
+  const x1=clamp(Math.round(Math.max(r.x0,r.x1)*W),x0+1,W),y1=clamp(Math.round(Math.max(r.y0,r.y1)*H),y0+1,H);
+  return{x:x0,y:y0,w:x1-x0,h:y1-y0};
+}
+const rrMoved=off=>!!off&&(off.x!==0||off.y!==0);
+/* giữ lại đúng vùng đã chọn (kể cả đã xoay/di chuyển), phần còn lại của trang thành trắng */
+function rrKeepOnly(cv,R,deg,o,off){
+  const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height;
+  const x=out.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,out.width,out.height);
+  const sc=o.over&&o.fit?rrFitScale(R.w,R.h,deg):1,w=R.w*sc,h=R.h*sc,rad=o.round?Math.min(R.w,R.h)*o.rad*sc:0;
+  x.save();x.translate(R.x+R.w/2+off.x*cv.width,R.y+R.h/2+off.y*cv.height);
+  if(o.over)x.rotate(deg*Math.PI/180);
+  if(o.round)rrPath(x,-w/2,-h/2,w,h,rad);else{x.beginPath();x.rect(-w/2,-h/2,w,h)}
+  x.clip();x.setTransform(1,0,0,1,0,0);x.drawImage(cv,0,0);x.restore();
+  const c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);c.drawImage(out,0,0);out.width=out.height=1;
+}
+/* hệ số phóng để ảnh xoay phủ kín khung gốc */
+function rrFitScale(w,h,deg){const r=deg*Math.PI/180,c=Math.abs(Math.cos(r)),n=Math.abs(Math.sin(r));return Math.max((w*c+h*n)/w,(w*n+h*c)/h)}
+function rrFillColor(cv,R,o){
+  if(o.fill==="white")return"#fff";
+  if(o.fill==="custom")return o.color||"#fff";
+  const c=paperAround(cv,R.x,R.y,R.x+R.w,R.y+R.h);return`rgb(${c[0]},${c[1]},${c[2]})`;
+}
+/* Vẽ lại vùng R (điểm ảnh) của canvas cv sau khi xoay deg độ quanh tâm vùng; phần ngoài vùng giữ nguyên */
+function rrRender(cv,R,deg,o,cache,off){
+  const dx=off?off.x*cv.width:0,dy=off?off.y*cv.height:0; /* độ dời nội dung đã xoay */
+  const ctx=cv.getContext("2d");
+  let crop=cache&&cache.crop&&cache.key===R.x+","+R.y+","+R.w+","+R.h?cache.crop:null;
+  if(!crop){
+    crop=document.createElement("canvas");crop.width=R.w;crop.height=R.h;
+    crop.getContext("2d").drawImage(cv,R.x,R.y,R.w,R.h,0,0,R.w,R.h);
+    if(cache){cache.crop=crop;cache.key=R.x+","+R.y+","+R.w+","+R.h}
+  }
+  const color=cache&&cache.fillKey===o.fill+o.color+cache.key&&cache.fillColor?cache.fillColor:rrFillColor(cv,R,o);
+  if(cache){cache.fillColor=color;cache.fillKey=o.fill+o.color+cache.key}
+  const sc=o.fit?rrFitScale(R.w,R.h,deg):1;
+  const rad=o.round?Math.min(R.w,R.h)*o.rad:0,pathR=(x,y,w,h)=>{if(o.round)rrPath(ctx,x,y,w,h,rad);else{ctx.beginPath();ctx.rect(x,y,w,h)}};
+  if(o.white)rrCleanZone(cv,rrZone(R,cv)); /* sau khi đã chụp crop, trước khi tô/dán */
+  /* tô nền chỗ vùng cũ (theo đúng hình dạng khung) */
+  ctx.save();pathR(R.x,R.y,R.w,R.h);ctx.fillStyle=color;ctx.fill();ctx.restore();
+  ctx.save();
+  if(!o.over){pathR(R.x+dx,R.y+dy,R.w,R.h);ctx.clip()}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.translate(R.x+dx+R.w/2,R.y+dy+R.h/2);ctx.rotate(deg*Math.PI/180);ctx.scale(sc,sc);
+  if(o.round){pathR(-R.w/2,-R.h/2,R.w,R.h);ctx.clip()} /* bo góc cả vùng đã xoay để không dán góc giấy vuông */
+  ctx.drawImage(crop,-R.w/2,-R.h/2);ctx.restore();
+}
+function rrItemsOfFile(item){return pages.filter(p=>groupKey(p)===groupKey(item))}
+function rrTargets(){
+  const s=rrState,cur=pages[s.index];if(!cur)return null;
+  const sc=$("rrScope").value;let list;
+  if(sc==="current")list=[cur];
+  else if(sc==="selected")list=pages.filter(p=>selectedPages.has(p.id));
+  else if(sc==="file")list=rrItemsOfFile(cur);
+  else if(sc==="all")list=pages.slice();
+  else{
+    const grp=rrItemsOfFile(cur),txt=String($("rrRangeText").value||"").replace(/\s*(?:->|=>|→|–|—|~|đến|den|to)\s*/gi,"-").replace(/\s*-\s*/g,"-").trim();
+    if(!txt)return{error:"Hãy nhập khoảng trang, ví dụ 1-3, 5, 8-10"};
+    const set=new Set();
+    for(const tok of txt.split(/[,;\s]+/).filter(Boolean)){
+      const m=/^(\d+)(?:-(\d+))?$/.exec(tok);if(!m)return{error:`Không hiểu “${tok}”. Hãy nhập dạng 1-3, 5, 8-10`};
+      const a=Number(m[1]),b=m[2]===undefined?a:Number(m[2]);
+      if(a<1||b<1||a>grp.length||b>grp.length)return{error:`“${tok}” vượt quá số trang của tệp (có ${grp.length} trang)`};
+      if(a>b)return{error:`“${tok}” bị ngược (số đầu lớn hơn số cuối)`};
+      for(let i=a;i<=b;i++)set.add(i-1);
+    }
+    list=[...set].sort((x,y)=>x-y).map(i=>grp[i]);
+  }
+  return{list};
+}
+function rrUpdateInfo(){
+  const s=rrState;if(!s)return;
+  $("rrRangeText").classList.toggle("hidden",$("rrScope").value!=="range");
+  $("rrColor").classList.toggle("hidden",$("rrFill").value!=="custom");
+  const t=rrTargets();
+  $("rrScopeInfo").textContent=!t?"":t.error?t.error:t.list.length?`→ sẽ xoay vùng trên ${t.list.length} trang`:"→ chưa có trang nào (hãy chọn trang trước)";
+  const grp=rrItemsOfFile(pages[s.index]||{}),pos=grp.indexOf(pages[s.index]);
+  $("rrPageInfo").textContent=pos>=0?`· trang ${pos+1}/${grp.length}`:"";
+}
+function rrDraw(){
+  const s=rrState;if(!s)return;
+  const cv=$("rrCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  const o=rrOpts();let src=s.base;
+  if(o.edge&&s.rect&&!(s.drag&&s.drag.mode!=="rot")){ /* chỉ tẩy viền sau khi đã chọn vùng xong (thả chuột) */
+    if(!s.clean||s.clean.from!==s.base||s.clean.pct!==o.edgeW){
+      const c=document.createElement("canvas");c.width=s.base.width;c.height=s.base.height;
+      c.getContext("2d",{willReadFrequently:true}).drawImage(s.base,0,0);rrCleanEdges(c,o.edgeW);
+      s.clean={from:s.base,pct:o.edgeW,cv:c};s.cache={};
+    }
+    src=s.clean.cv;
+  }
+  ctx.clearRect(0,0,W,H);ctx.drawImage(src,0,0);
+  const R=s.rect?rrPx(s.rect,W,H):null;
+  if(R&&(s.angle||rrMoved(s.off))){rrRender(cv,R,s.angle,o,s.cache,s.off);if(o.white)rrWhiten(cv)}
+  $("rrRange").value=s.angle;if(document.activeElement!==$("rrNum"))$("rrNum").value=s.angle;
+  rrOverlay(R);
+}
+function rrOverlay(R){
+  const s=rrState,cv=$("rrCanvas"),svg=$("rrSvg"),W=cv.width,H=cv.height;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const rect=cv.getBoundingClientRect(),k=rect.width?W/rect.width:1; /* 1 px màn hình = k px canvas */
+  if(!R){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#5148e5" stroke="#fff" stroke-width="${3*k}" paint-order="stroke" font-size="${16*k}" font-weight="700" pointer-events="none">Kéo chuột trên trang để chọn vùng cần xoay</text>`;return}
+  R={...R,x:R.x+s.off.x*W,y:R.y+s.off.y*H};
+  const cx=R.x+R.w/2,cy=R.y+R.h/2,sc=rrOpts().fit?rrFitScale(R.w,R.h,s.angle):1,th=s.angle*Math.PI/180,co=Math.cos(th),si=Math.sin(th);
+  const rot=(x,y)=>({x:cx+x*co-y*si,y:cy+x*si+y*co});
+  const hw=R.w*sc/2,hh=R.h*sc/2,P=[rot(-hw,-hh),rot(hw,-hh),rot(hw,hh),rot(-hw,hh)];
+  const lw=Math.max(1,1.6*k),hs=7*k;let g="";
+  if($("rrGrid").checked){
+    const n=8;for(let i=1;i<n;i++){
+      g+=`<line x1="${R.x+R.w*i/n}" y1="${R.y}" x2="${R.x+R.w*i/n}" y2="${R.y+R.h}" stroke="rgba(99,91,255,.5)" stroke-width="${k}" pointer-events="none"/>`;
+      g+=`<line x1="${R.x}" y1="${R.y+R.h*i/n}" x2="${R.x+R.w}" y2="${R.y+R.h*i/n}" stroke="rgba(99,91,255,.5)" stroke-width="${k}" pointer-events="none"/>`;
+    }
+  }
+  /* khung vùng (cố định, trục ngang/dọc) */
+  const oo=rrOpts(),rx=oo.round?Math.min(R.w,R.h)*oo.rad:0;
+  g+=`<rect data-h="m" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="${rx}" fill="rgba(99,91,255,.05)" stroke="#fff" stroke-width="${3*k}" style="cursor:move"/>`;
+  g+=`<rect x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="${rx}" fill="none" stroke="#29245f" stroke-width="${lw}" stroke-dasharray="${7*k} ${4*k}" pointer-events="none"/>`;
+  /* viền nội dung sau khi xoay */
+  if(s.angle||sc!==1)g+=`<rect x="${cx-hw}" y="${cy-hh}" width="${hw*2}" height="${hh*2}" rx="${rx*sc}" transform="rotate(${s.angle} ${cx} ${cy})" fill="none" stroke="#e5484d" stroke-width="${lw}" stroke-dasharray="${4*k} ${3*k}" pointer-events="none"/>`;
+  /* phần nội dung xoay lòi ra ngoài khung cũng kéo được */
+  if(s.angle)g+=`<rect data-h="m" x="${cx-hw}" y="${cy-hh}" width="${hw*2}" height="${hh*2}" transform="rotate(${s.angle} ${cx} ${cy})" fill="transparent" style="cursor:move"/>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${3*k}" fill="#5148e5" pointer-events="none"/>`;
+  /* tay cầm đổi cỡ */
+  RR_H.forEach(([hx,hy,cur],i)=>{const x=R.x+(hx+1)*R.w/2,y=R.y+(hy+1)*R.h/2;
+    g+=`<rect data-h="${i}" x="${x-hs}" y="${y-hs}" width="${hs*2}" height="${hs*2}" rx="${hx&&hy?hs:2*k}" fill="#fff" stroke="#5148e5" stroke-width="${2.5*k}" style="cursor:${cur}"/>`;
+    g+=`<circle data-h="${i}" cx="${x}" cy="${y}" r="${hs*1.9}" fill="transparent" style="cursor:${cur}"/>`;
+  });
+  /* tay cầm xoay: phía trên cạnh trên của khung đã xoay */
+  const top=rot(0,-hh-28*k),base=rot(0,-hh);
+  g+=`<line x1="${base.x}" y1="${base.y}" x2="${top.x}" y2="${top.y}" stroke="#5148e5" stroke-width="${2*k}" pointer-events="none"/>`;
+  g+=`<circle data-h="rot" cx="${top.x}" cy="${top.y}" r="${10*k}" fill="#5148e5" stroke="#fff" stroke-width="${3*k}" style="cursor:grab"/>`;
+  g+=`<circle data-h="rot" cx="${top.x}" cy="${top.y}" r="${18*k}" fill="transparent" style="cursor:grab"/>`;
+  g+=`<text x="${top.x+16*k}" y="${top.y+4*k}" font-size="${12*k}" font-weight="700" fill="#29245f" stroke="#fff" stroke-width="${3*k}" paint-order="stroke" pointer-events="none">${s.angle}°</text>`;
+  svg.innerHTML=g;
+}
+function rrSet(a){if(!rrState)return;rrState.angle=normDeg(a);rrDraw()}
+async function rrLoad(index){
+  const item=pages[index];if(!item)return false;
+  setBusy(true);
+  try{
+    const base=await renderItemCanvas(item,{maxSide:1300,maxPx:3e6});
+    const s=rrState;if(s&&s.base){s.base.width=s.base.height=1}
+    const cv=$("rrCanvas");cv.width=base.width;cv.height=base.height;
+    if(s){s.base=base;s.index=index;s.cache={};s.clean=null}
+    return base;
+  }catch(e){console.error(e);showToast("Lỗi: "+e.message);return false}
+  finally{setBusy(false)}
+}
+async function openRegionRot(index){
+  const item=pages[index];if(!item)return;
+  rrState={index,base:null,rect:null,off:{x:0,y:0},angle:0,drag:null,cache:{}};
+  const ok=await rrLoad(index);
+  if(!ok){rrState=null;return}
+  const nSel=selectedPages.size;
+  $("rrScope").value=nSel>1?"selected":"current";
+  $("previewModal").classList.add("hidden");
+  $("rrModal").classList.remove("hidden");
+  rrUpdateInfo();rrDraw();
+}
+function closeRR(){
+  if(rrState&&rrState.base)rrState.base.width=rrState.base.height=1;
+  rrState=null;$("rrModal").classList.add("hidden");
+}
+async function rrStep(d){
+  const s=rrState;if(!s||busy)return;
+  const grp=rrItemsOfFile(pages[s.index]),pos=grp.indexOf(pages[s.index]),next=grp[pos+d];if(!next)return;
+  await rrLoad(pages.indexOf(next));rrUpdateInfo();rrDraw();
+}
+$("rrPrevPage").onclick=()=>rrStep(-1);$("rrNextPage").onclick=()=>rrStep(1);
+$("regionRotButton").onclick=()=>{const i=selectedIndexes();if(!i.length)return showToast("Hãy chọn một trang trước");openRegionRot(i[0])};
+$("regionRotPrev").onclick=()=>{if(manualCropState||previewIndex<0)return;openRegionRot(previewIndex)};
+document.querySelectorAll("#rrModal [data-rr]").forEach(b=>b.onclick=()=>{if(rrState)rrSet(rrState.angle+Number(b.dataset.rr))});
+$("rrRange").addEventListener("input",()=>rrSet(Number($("rrRange").value)));
+$("rrNum").addEventListener("input",()=>{const v=parseFloat(String($("rrNum").value).replace(",","."));if(isFinite(v)&&rrState){rrState.angle=normDeg(v);rrDraw()}});
+$("rrNum").addEventListener("change",()=>{if(rrState)$("rrNum").value=rrState.angle});
+$("rrShape").addEventListener("input",()=>{$("rrRadWrap").classList.toggle("hidden",$("rrShape").value!=="round");rrDraw()});
+$("rrRad").addEventListener("input",()=>{$("rrRadVal").textContent=$("rrRad").value+"%";rrDraw()});
+["rrFit","rrOver","rrGrid","rrWhite","rrEdgeW"].forEach(id=>$(id).addEventListener("input",rrDraw));
+$("rrEdge").addEventListener("input",()=>{if(rrState)rrState.cache={};rrDraw()});
+$("rrFill").addEventListener("input",()=>{rrUpdateInfo();rrDraw()});
+$("rrColor").addEventListener("input",rrDraw);
+$("rrScope").addEventListener("input",rrUpdateInfo);
+$("rrRangeText").addEventListener("input",rrUpdateInfo);
+$("rrReset").onclick=()=>{if(!rrState)return;rrState.rect=null;rrState.off={x:0,y:0};rrState.angle=0;rrDraw()};
+$("rrClose").onclick=$("rrCancel").onclick=closeRR;
+if(window.ResizeObserver)new ResizeObserver(()=>{if(rrState&&rrState.base)rrDraw()}).observe($("rrCanvas"));
+window.addEventListener("resize",()=>{if(rrState&&rrState.base)rrOverlay(rrState.rect?rrPx(rrState.rect,$("rrCanvas").width,$("rrCanvas").height):null)});
+/* thao tác chuột/cảm ứng trên khung chọn */
+(()=>{
+  const svg=$("rrSvg");
+  const pt=e=>{const cv=$("rrCanvas"),r=svg.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1),px:(e.clientX-r.left)/r.width*cv.width,py:(e.clientY-r.top)/r.height*cv.height}};
+  svg.addEventListener("pointerdown",e=>{
+    const s=rrState;if(!s||busy)return;
+    const h=e.target.getAttribute&&e.target.getAttribute("data-h"),p=pt(e);
+    if(h==="rot"&&s.rect)s.drag={mode:"rot"};
+    else if(h==="m"&&s.rect)s.drag=s.angle||rrMoved(s.off)?{mode:"shift",p0:p,off:{...s.off}}:{mode:"move",p0:p,r:{...s.rect}};
+    else if(h!==null&&h!==undefined&&h!==""&&s.rect&&!isNaN(Number(h)))s.drag={mode:"size",i:Number(h),r:{x0:Math.min(s.rect.x0,s.rect.x1),y0:Math.min(s.rect.y0,s.rect.y1),x1:Math.max(s.rect.x0,s.rect.x1),y1:Math.max(s.rect.y0,s.rect.y1)}};
+    else{s.drag={mode:"new",p0:p,prev:s.rect?{...s.rect}:null,prevOff:{...s.off}};}
+    svg.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  svg.addEventListener("pointermove",e=>{
+    const s=rrState,d=s&&s.drag;if(!d)return;
+    const p=pt(e),cv=$("rrCanvas"),W=cv.width,H=cv.height,minW=12/W,minH=12/H;
+    if(d.mode==="new"){s.rect={x0:d.p0.x,y0:d.p0.y,x1:p.x,y1:p.y};s.off={x:0,y:0}}
+    else if(d.mode==="shift"){
+      const r=s.rect,mx=(r.x0+r.x1)/2,my=(r.y0+r.y1)/2; /* giữ tâm nội dung trong trang */
+      s.off={x:clamp(d.off.x+p.x-d.p0.x,-mx,1-mx),y:clamp(d.off.y+p.y-d.p0.y,-my,1-my)};
+    }
+    else if(d.mode==="move"){
+      const r=d.r,w=Math.abs(r.x1-r.x0),h=Math.abs(r.y1-r.y0),x0=Math.min(r.x0,r.x1),y0=Math.min(r.y0,r.y1);
+      const nx=clamp(x0+p.x-d.p0.x,0,1-w),ny=clamp(y0+p.y-d.p0.y,0,1-h);
+      s.rect={x0:nx,y0:ny,x1:nx+w,y1:ny+h};
+    }else if(d.mode==="size"){
+      const [hx,hy]=RR_H[d.i],r={...d.r},qx=p.x-s.off.x,qy=p.y-s.off.y;
+      if(hx<0)r.x0=clamp(qx,0,r.x1-minW);if(hx>0)r.x1=clamp(qx,r.x0+minW,1);
+      if(hy<0)r.y0=clamp(qy,0,r.y1-minH);if(hy>0)r.y1=clamp(qy,r.y0+minH,1);
+      s.rect=r;
+    }else if(d.mode==="rot"&&s.rect){
+      const R=rrPx(s.rect,W,H),cx=R.x+R.w/2+s.off.x*W,cy=R.y+R.h/2+s.off.y*H;
+      let a=Math.atan2(p.py-cy,p.px-cx)*180/Math.PI+90;
+      if(e.shiftKey)a=Math.round(a/15)*15;
+      s.angle=normDeg(a);
+    }
+    s.cache={};rrDraw();
+  });
+  const up=()=>{
+    const s=rrState;if(!s||!s.drag)return;
+    const d=s.drag;s.drag=null;
+    if(d.mode==="new"&&s.rect){
+      const cv=$("rrCanvas"),w=Math.abs(s.rect.x1-s.rect.x0)*cv.width,h=Math.abs(s.rect.y1-s.rect.y0)*cv.height;
+      if(w<12||h<12){s.rect=d.prev;s.off=d.prevOff}
+    }
+    if(s.rect){const r=s.rect;s.rect={x0:Math.min(r.x0,r.x1),y0:Math.min(r.y0,r.y1),x1:Math.max(r.x0,r.x1),y1:Math.max(r.y0,r.y1)}}
+    s.cache={};rrDraw();
+  };
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+})();
+async function rrApply(keepOnly){
+  const s=rrState;if(!s||busy)return;
+  if(!s.rect)return showToast("Hãy kéo chuột trên trang để chọn vùng cần xoay");
+  if(!keepOnly&&!s.angle&&!rrMoved(s.off)&&!$("rrEdge").checked)return showToast("Góc xoay đang là 0° – hãy xoay vùng trước khi áp dụng");
+  const t=rrTargets();
+  if(!t||t.error)return showToast(t?t.error:"Không xác định được trang");
+  if(!t.list.length)return showToast("Chưa có trang nào để áp dụng – hãy chọn trang hoặc đổi phạm vi");
+  if(t.list.length>8&&!memGuard(t.list.length*1.2*1048576,"xoay vùng trên "+t.list.length+" trang"))return;
+  const rect={...s.rect},off={...s.off},angle=s.angle,opts=rrOpts(),ids=t.list.map(p=>p.id),total=ids.length;
+  setBusy(true);let done=0,fail=0;const newSel=[];
+  try{
+    pushHistory();
+    for(let k=0;k<total;k++){
+      const index=pages.findIndex(p=>p.id===ids[k]);if(index<0)continue;
+      const item=pages[index];
+      setProgress(Math.round(k/total*100),`Xoay vùng trang ${k+1}/${total}...`);
+      try{
+        const cv=await renderItemCanvas(item,{dpi:220}),R=rrPx(rect,cv.width,cv.height),dpi=cv.dpiUsed||220;
+        if(opts.edge)rrCleanEdges(cv,opts.edgeW);
+        if(angle||rrMoved(off)){rrRender(cv,R,angle,opts,null,off);if(opts.white)rrWhiten(cv)}
+        if(keepOnly)rrKeepOnly(cv,R,angle,opts,off);
+        const newItem=await canvasToDocument(cv,item.name,dpi);
+        cv.width=cv.height=1;
+        newItem.group=groupKey(item);pages[index]=newItem;newSel.push(newItem.id);done++;
+      }catch(err){
+        if(/hủy/i.test(String(err&&err.message)))throw err;
+        console.error(err);fail++;
+      }
+      await yieldTick();
+    }
+    setProgress(100,"Hoàn tất");
+    selectedPages.clear();newSel.forEach(id=>selectedPages.add(id));
+    closeRR();renderGrid();
+    showToast((keepOnly?`Đã giữ vùng chọn, làm trắng phần còn lại trên ${done} trang`:`Đã xoay vùng ${angle}° trên ${done} trang`)+(fail?` · ${fail} trang lỗi`:""));
+  }catch(e){
+    console.error(e);
+    if(done){selectedPages.clear();newSel.forEach(id=>selectedPages.add(id));closeRR();renderGrid()}
+    showToast((/hủy/i.test(String(e&&e.message))?"Đã hủy – ":"Lỗi xoay vùng: ")+(done?`đã xử lý ${done}/${total} trang (bấm Hoàn tác để quay lại)`:e.message));
+  }
+  finally{setBusy(false);setTimeout(()=>$("progressArea").classList.add("hidden"),1500)}
+}
+$("rrApply").onclick=()=>rrApply(false);
+$("rrKeep").onclick=()=>rrApply(true);
 
 /* ====== DI CHUYỂN VÙNG ĐÃ CẮT TRONG TRANG ====== */
 let moveState=null;
