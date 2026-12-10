@@ -238,9 +238,15 @@ button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!impo
 <header class="header"><div class="brand"><div class="brand-icon">📄</div><div><h1>PDF Studio Ver 9.0</h1><small>Quản lý, chỉnh sửa và làm đẹp PDF</small></div></div>
 <div class="header-actions"><span class="mem-chip" id="memChip" title="Ước lượng bộ nhớ đang dùng của tab này">RAM …</span><label class="btn mem-save" title="Giới hạn số điểm ảnh khi xử lý mỗi trang (8 triệu) để đỡ tốn RAM; ảnh có thể kém nét hơn một chút với trang rất lớn"><input type="checkbox" id="memSave"> Tiết kiệm RAM</label><button class="btn" id="editorButton" title="Mở trình soạn thảo văn bản kiểu Word">📝 Soạn văn bản</button><button class="btn" id="addFilesButton">＋ Thêm tệp</button><button class="btn primary" id="exportButton">Xuất PDF ↓</button></div></header>
 <nav class="feature-bar" id="featureBar" aria-label="Công cụ làm đẹp tài liệu">
-<button class="btn feat-btn" type="button" data-feat="tonePanel">🔆 Độ nét &amp; sáng</button><button class="btn feat-btn" type="button" data-feat="magicPanel">🎨 Magic Color</button><button class="btn feat-btn" type="button" data-feat="wmPanel">💧 Xóa watermark</button><button class="btn feat-btn" type="button" data-feat="hlPanel">🖍 Bỏ vùng bôi màu</button><button class="btn feat-btn" type="button" data-feat="compressPanel">🗜 Giảm dung lượng</button>
+<button class="btn feat-btn" type="button" data-feat="omniPanel">✨ OmniFix</button><button class="btn feat-btn" type="button" data-feat="tonePanel">🔆 Độ nét &amp; sáng</button><button class="btn feat-btn" type="button" data-feat="magicPanel">🎨 Magic Color</button><button class="btn feat-btn" type="button" data-feat="wmPanel">💧 Xóa watermark</button><button class="btn feat-btn" type="button" data-feat="hlPanel">🖍 Bỏ vùng bôi màu</button><button class="btn feat-btn" type="button" data-feat="compressPanel">🗜 Giảm dung lượng</button>
 </nav>
 <div id="featurePanels">
+<section class="panel enhance-panel hidden" id="omniPanel"><h2>✨ OmniFix – sửa trang quét bằng một chạm</h2>
+<p class="muted">Khử bóng, cân bằng sáng, làm rõ chữ, giữ màu con dấu và chỉnh trang bị nghiêng.</p>
+<div class="mv-row"><select id="omniScope"><option value="all">Tất cả trang</option><option value="selected">Trang đã chọn</option></select>
+<label>Mức khử bóng <select id="omniLevel"></select></label>
+<label><input type="checkbox" id="omniSkew" checked> Tự chỉnh nghiêng</label>
+<button class="btn" type="button" id="omniPreview">👁 Xem thử trước / sau</button><button class="btn primary" type="button" id="omniExport">✨ OmniFix và xuất PDF</button></div></section>
 <section class="panel enhance-panel hidden" id="tonePanel" style="border-color:#bfe7cf;background:linear-gradient(135deg,#f4fcf7,#e8f7ee)"><h2>🔆 Tăng độ nét &amp; độ sáng</h2>
 <div class="muted">Kéo thanh trượt để chỉnh độ sáng, tương phản, độ nét, độ rực màu và độ trắng nền giấy. Ảnh xem thử bên dưới thay đổi ngay khi kéo; hài lòng thì bấm xuất PDF. Nhấp đúp vào một thanh trượt để đưa về mức khuyên dùng.</div>
 <div class="enhance-options" style="margin-top:12px"><span class="muted">Mẫu nhanh:</span>
@@ -4999,6 +5005,94 @@ edLoadDraft();edLoadCfg();edApplyCfg();
 
 $("undoButton").onclick=undo;$("redoButton").onclick=redo;
 renderGrid();updateHistoryButtons();memTick();
+
+
+/* ====== OMNIFIX: chỉnh nghiêng → khử bóng → làm sạch như Magic Color ====== */
+function omniSkewAngle(src){
+  const k=Math.min(1,600/Math.max(src.width,src.height)),w=Math.max(1,Math.round(src.width*k)),h=Math.max(1,Math.round(src.height*k));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(src,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=(i,j)=>{const n=(j*w+i)*4;return .299*d[n]+.587*d[n+1]+.114*d[n+2]},pts=[];
+  for(let j=Math.floor(h*.05);j<h*.95;j++)for(let i=Math.floor(w*.05);i<w*.95;i++)if(g(i,j-1)-g(i,j)>35)pts.push(i,j);
+  if(pts.length<400)return 0;
+  const score=a=>{const t=Math.tan(a*Math.PI/180),bins=new Float64Array(h+2*w);for(let n=0;n<pts.length;n+=2)bins[Math.round(pts[n+1]-pts[n]*t)+w]++;let s=0;for(const v of bins)s+=v*v;return s};
+  const zero=score(0);let best=0,top=zero;
+  for(let a=-7;a<=7;a+=.25){const s=score(a);if(s>top){top=s;best=a}}
+  return top>zero*1.08?best:0;
+}
+/* Phân biệt mảng đen GỐC với BÓNG: mảng gốc rất tối và có mép sắc; bóng chuyển dần, mép mờ */
+function omniClean(canvas,level){
+  const ctx=canvas.getContext("2d",{willReadFrequently:true}),W=canvas.width,H=canvas.height;
+  const image=ctx.getImageData(0,0,W,H),d=image.data,orig=new Uint8ClampedArray(d);
+  const k=Math.min(1,700/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),N=w*h,L=new Float32Array(N),hist=new Uint32Array(256);
+  const at=(x,y)=>(Math.min(H-1,Math.floor((y+.5)/k))*W+Math.min(W-1,Math.floor((x+.5)/k)))*4;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=at(x,y),v=.299*orig[i]+.587*orig[i+1]+.114*orig[i+2];L[y*w+x]=v;hist[v|0]++}
+  let paper=255,c=0;while(paper>0&&(c+=hist[paper])<N*.2)paper--;
+  const near=n=>[n%w?n-1:-1,n%w<w-1?n+1:-1,n-w,n+w<N?n+w:-1].filter(m=>m>=0);
+  const mask=new Uint8Array(N),seen=new Uint8Array(N),dark=n=>L[n]<paper*.55;
+  for(let s=0;s<N;s++){
+    if(seen[s]||!dark(s))continue;
+    const q=[s];seen[s]=1;let edge=0,sharp=0,x0=w,x1=0,y0=h,y1=0;
+    for(let j=0;j<q.length;j++){
+      const n=q[j],x=n%w,y=n/w|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+      for(const m of near(n)){
+        if(dark(m)){if(!seen[m]){seen[m]=1;q.push(m)}continue}
+        edge++;const far=n+(m-n)*3;if(far>=0&&far<N&&L[far]-L[n]>45)sharp++;
+      }
+    }
+    /* chỉ giữ MẢNG đặc lớn (chữ mảnh đã được Magic Color xử lý tốt) */
+    const bw=x1-x0+1,bh=y1-y0+1;
+    if(bw<w*.08||bh<h*.04||q.length<bw*bh*.5||sharp<edge*.55)continue;
+    /* lấp cả chữ trắng nằm bên trong mảng */
+    for(let y=y0;y<=y1;y++){let a=-1,b=-1;for(let x=x0;x<=x1;x++)if(seen[y*w+x]&&dark(y*w+x)){if(a<0)a=x;b=x}if(a>=0)for(let x=a;x<=b;x++)mask[y*w+x]=1}
+  }
+  if(!mask.includes(1))return magicCanvas(canvas,{sharpen:true,level});
+  /* thay mảng đen bằng màu giấy xung quanh để nó không bị coi là bóng */
+  const hole=mask.slice();for(let n=0;n<N;n++)if(mask[n])for(const m of near(n))hole[m]=1;
+  const fill=[0,1,2].map(ch=>{const a=new Float32Array(N);for(let y=0;y<h;y++)for(let x=0;x<w;x++)a[y*w+x]=orig[at(x,y)+ch];return a});
+  let todo=[];for(let n=0;n<N;n++)if(hole[n])todo.push(n);
+  const left=hole.slice();
+  while(todo.length){
+    const done=[],rest=[];
+    for(const n of todo){const ok=near(n).filter(m=>!left[m]);if(!ok.length){rest.push(n);continue}for(const a of fill)a[n]=ok.reduce((t,m)=>t+a[m],0)/ok.length;done.push(n)}
+    if(!done.length)break;for(const n of done)left[n]=0;todo=rest;
+  }
+  const small=(x,y)=>Math.min(h-1,y*k|0)*w+Math.min(w-1,x*k|0);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const n=small(x,y);if(hole[n])for(let ch=0;ch<3;ch++)d[(y*W+x)*4+ch]=fill[ch][n]}
+  ctx.putImageData(image,0,0);
+  magicCanvas(canvas,{sharpen:true,level});
+  /* trả lại mảng gốc từ ảnh ban đầu, chỉ bù nhẹ ánh sáng */
+  const out=ctx.getImageData(0,0,W,H),o=out.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const n=small(x,y);if(!mask[n])continue;const i=(y*W+x)*4;
+    const g=Math.min(1.25,245/Math.max(1,.299*fill[0][n]+.587*fill[1][n]+.114*fill[2][n]));
+    for(let ch=0;ch<3;ch++)o[i+ch]=(orig[i+ch]*g-25)*1.12;
+  }
+  ctx.putImageData(out,0,0);
+}
+function omniCanvas(canvas,deskew){
+  const ctx=canvas.getContext("2d",{willReadFrequently:true}),w=canvas.width,h=canvas.height;
+  const a=deskew?omniSkewAngle(canvas):0;
+  if(Math.abs(a)>=.25){
+    const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(canvas,0,0);
+    ctx.save();ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.translate(w/2,h/2);ctx.rotate(-a*Math.PI/180);ctx.drawImage(c,-w/2,-h/2);ctx.restore();c.width=c.height=1;
+  }
+  /* khử bóng dùng đúng thuật toán của Magic Color */
+  omniClean(canvas,$("omniLevel").value);
+}
+$("omniLevel").innerHTML=$("magicLevel").innerHTML;$("omniLevel").value=$("magicLevel").value;
+$("omniPreview").onclick=async()=>{
+  try{await renderEnhancementComparison(false);omniCanvas($("afterEnhanceCanvas"),$("omniSkew").checked);$("enhancePreviewLabel").textContent+=" · OmniFix"}
+  catch(e){console.error(e);showToast("Không tạo được bản xem thử: "+e.message)}
+};
+$("omniExport").onclick=async()=>{
+  if(busy)return;if(!pages.length)return showToast("Hãy thêm PDF hoặc ảnh trước");
+  const flags=$("omniScope").value==="all"?pages.map(()=>true):pages.map(p=>selectedPages.has(p.id));
+  if(!flags.some(Boolean))return showToast("Hãy chọn các trang cần OmniFix");
+  const deskew=$("omniSkew").checked;setBusy(true);
+  try{const ok=await exportEnhanced({flags,dpi:220,verb:"OmniFix",fileName:"PDF-Studio-OmniFix.pdf",process:async c=>{omniCanvas(c,deskew)}});showToast(ok?"Đã OmniFix và xuất PDF":"Đã hủy lưu tệp")}
+  catch(e){console.error(e);showToast("Lỗi xử lý: "+e.message)}
+  finally{setBusy(false);setTimeout(()=>$("progressArea").classList.add("hidden"),1800)}
+};
 
 /* ====== Thanh công cụ trên đầu trang ====== */
 (function(){
